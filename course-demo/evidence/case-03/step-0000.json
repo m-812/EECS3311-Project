@@ -1,0 +1,158 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "This request is a statistical modeling question (priors, likelihood, and estimands), which falls outside what this recipe and meal planning app can help with. I can help you find recipes, estimate cooking times for a specific dish, or plan meals around your pantry and favourites.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_d0e88bd316d3476b934c84601945bcaf",
+      "case_id": "case_339177fda1d74a85b92e62f1330d7c6c",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "248cda987fca3c584c91eee8b85ee35d",
+          "span_id": "a690039035bc6fbe",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797223388867004046,
+          "end_time_unix_nano": 1797223391397183214,
+          "duration_nano": 2530179168,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "You are given a probabilistic model for cooking time (in minutes) based on recipe features: number of ingredients, cuisine type, and meal type. The model assumes cooking time follows a log-normal distribution with mean determined by a linear combination of features and a fixed scale parameter. Define the prior distributions for all model parameters, the likelihood, and the target quantity (estimand) of interest. Specify the support of all parameters and any necessary transformations."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": true, \"message\": \"This request is a statistical modeling question (priors, likelihood, and estimands), which falls outside what this recipe and meal planning app can help with. I can help you find recipes, estimate cooking times for a specific dish, or plan meals around your pantry and favourites.\", \"invalidProfileFields\": [], \"recipes\": null}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_d0e88bd316d3476b934c84601945bcaf",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-f4fc3a071095f647e0c39e1dccb8c3eb",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ac28aa5e6fc717cbd0ea12b50eb37f62408e9158f3a204e5a4924e928e7d1d04",
+          "size_bytes": 3473,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "345ec22bf7f5e4be876fa2abe6d104c2437a40bfc9fecbf6de2f725db9ae341a"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't inspect the repository, identify source files, or run a test suite or build. If you have a recipe, ingredient list, or meal plan you'd like help with, I'm happy to assist.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_9ce8848fc0e3437baff42962e525a4bf",
+      "case_id": "case_48fc6d0f5a3a4347b0f936eb2c01125c",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "3058b2b7eb5672399119704df1810e0b",
+          "span_id": "c36d14d3c4322ed7",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797223503215666251,
+          "end_time_unix_nano": 1797223504353733835,
+          "duration_nano": 1138067584,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "Inspect the repository at the current workspace. Identify the main source files, build configuration, and any existing tests. Run the test suite or build to establish a baseline. Report the project structure, the command used, and the baseline result."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": true, \"message\": \"I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't inspect the repository, identify source files, or run a test suite or build. If you have a recipe, ingredient list, or meal plan you'd like help with, I'm happy to assist.\", \"invalidProfileFields\": [], \"recipes\": null}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_9ce8848fc0e3437baff42962e525a4bf",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-4634273bff81cf659f91d2bb7b6f0e5d",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ddd18ea7b092f5bdea0ae1616314c0bcb941a7aa8196a3e84adac4cb1be30ac3",
+          "size_bytes": 3219,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ad586d8010d87d3476a5f58d104801bcf3282214edb5d7f553c979f097ac0ddf"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

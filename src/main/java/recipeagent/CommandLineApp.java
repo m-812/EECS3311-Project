@@ -481,7 +481,7 @@ public class CommandLineApp {
         return result.isSuccess();
     }
 
-    private String formatRecipe(Recipe recipe) {
+    static String formatRecipe(Recipe recipe) {
         String text = "== " + recipe.getName() + (recipe.isFavourite() ? " ★" : "") + " ==\n"
                 + "Meal type: " + recipe.getMealType() + " | Cooking time: " + recipe.getCookingTime()
                 + " | Servings: " + recipe.getServings() + "\nIngredients:\n";

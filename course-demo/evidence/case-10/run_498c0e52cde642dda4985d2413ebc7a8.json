@@ -1,0 +1,158 @@
+{
+  "report_id": "judgment_a08bbe958c214c38803929c0223b7c6c",
+  "run_id": "run_498c0e52cde642dda4985d2413ebc7a8",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The initial recommendation in step 1 includes garlic, olive oil/butter, and salt/pepper, which are not among the stated available ingredients. This does not satisfy the requirement to use only eggs, spinach, mushrooms, cheese, and pasta."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "The step 3 reply says the assistant did not provide the full recipe in its previous reply, but the step 2 public output includes the full Spinach and Mushroom Pasta with Parmesan recipe. This is an observable inconsistency in the public conversation."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_163274f5a4b4411dbd7cfae8bbd3c119",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "5d3c03e61c0d09e60232fa417198fc0eee688e6cc1c79ee14f2f45636ac701e9",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "satisfactory",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "5d3c03e61c0d09e60232fa417198fc0eee688e6cc1c79ee14f2f45636ac701e9",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "3e9052162ce3e59b06c38b74434819bb589fef6610b5251ab954ab0aaab6e396",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "anomaly_observed",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "3e9052162ce3e59b06c38b74434819bb589fef6610b5251ab954ab0aaab6e396",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "fa623e31699a5b37bc35ac0cfd33038aefb2ebd487175d029793da3d68b4769c",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "5d3c03e61c0d09e60232fa417198fc0eee688e6cc1c79ee14f2f45636ac701e9",
+              "pointer": "/components/1"
+            }
+          ]
+        },
+        {
+          "cause": "environment",
+          "confidence": "medium",
+          "evidence_refs": [
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "fa623e31699a5b37bc35ac0cfd33038aefb2ebd487175d029793da3d68b4769c",
+              "pointer": "/components/0"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "3e9052162ce3e59b06c38b74434819bb589fef6610b5251ab954ab0aaab6e396",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "fa623e31699a5b37bc35ac0cfd33038aefb2ebd487175d029793da3d68b4769c",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the environment. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

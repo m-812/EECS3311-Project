@@ -1,0 +1,150 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here's a peanut-free Thai noodle dinner for two: Pad See Ew, a soy-based stir-fry with wide rice noodles, chicken and greens. It doesn't use peanuts, but check the labels on your soy and oyster sauces for peanut cross-contact warnings, since some brands are made on shared equipment.\n\n== Pad See Ew (Peanut-Free) ==\nMeal type: Dinner | Cooking time: 25 minutes | Servings: 2\nIngredients:\n  - Dried wide rice noodles: 200 g\n  - Chicken thigh, thinly sliced: 150 g\n  - Garlic, minced: 2 cloves\n  - Chinese broccoli (gai lan) or broccolini, cut into pieces: 1 cup\n  - Eggs: 2\n  - Dark soy sauce: 2 tbsp\n  - Light soy sauce: 1 tbsp\n  - Oyster sauce: 1 tbsp\n  - Sugar: 1 tsp\n  - Water: 2 tbsp\n  - Neutral oil (vegetable or canola): 2 tbsp\nSteps:\n  1. Soak the rice noodles in warm water for 15-20 minutes until pliable, then drain well.\n  2. Mix the dark soy, light soy, oyster sauce, sugar and water in a small bowl.\n  3. Heat 1 tbsp oil in a wok or large pan over high heat. Add the chicken and stir-fry until just cooked through, then remove.\n  4. Add the remaining oil, fry the garlic briefly, then add the drained noodles and sauce. Toss gently for 2-3 minutes so they caramelise slightly without tearing.\n  5. Push the noodles to one side, crack in the eggs and scramble them, then mix into the noodles.\n  6. Add the chicken back with the Chinese broccoli and stir-fry for 1-2 minutes until the greens are tender-crisp. Serve hot.\nNotes: Contains no peanuts in the recipe itself. Avoid pad thai unless made without peanuts, as it is traditionally topped with crushed peanuts. Check packaged sauces and noodles for peanut cross-contact warnings. Tofu can replace the chicken.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f603c940161a40c58cb877a55554dc7a",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "82f7059e4ce02733249408ec86033786",
+          "span_id": "e08b7705cdde0151",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797218589659689305,
+          "end_time_unix_nano": 1797218595438962599,
+          "duration_nano": 5779273294,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am allergic to peanuts. Suggest a quick Thai noodle dinner for two."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here's a peanut-free Thai noodle dinner for two: Pad See Ew, a soy-based stir-fry with wide rice noodles, chicken and greens. It doesn't use peanuts, but check the labels on your soy and oyster sauces for peanut cross-contact warnings, since some brands are made on shared equipment.\", \"recipes\": [{\"name\": \"Pad See Ew (Peanut-Free)\", \"ingredients\": [{\"name\": \"Dried wide rice noodles\", \"amount\": \"200 g\"}, {\"name\": \"Chicken thigh, thinly sliced\", \"amount\": \"150 g\"}, {\"name\": \"Garlic, minced\", \"amount\": \"2 cloves\"}, {\"name\": \"Chinese broccoli (gai lan) or broccolini, cut into pieces\", \"amount\": \"1 cup\"}, {\"name\": \"Eggs\", \"amount\": \"2\"}, {\"name\": \"Dark soy sauce\", \"amount\": \"2 tbsp\"}, {\"name\": \"Light soy sauce\", \"amount\": \"1 tbsp\"}, {\"name\": \"Oyster sauce\", \"amount\": \"1 tbsp\"}, {\"name\": \"Sugar\", \"amount\": \"1 tsp\"}, {\"name\": \"Water\", \"amount\": \"2 tbsp\"}, {\"name\": \"Neutral oil (vegetable or canola)\", \"amount\": \"2 tbsp\"}], \"instructions\": [\"Soak the rice noodles in warm water for 15-20 minutes until pliable, then drain well.\", \"Mix the dark soy, light soy, oyster sauce, sugar and water in a small bowl.\", \"Heat 1 tbsp oil in a wok or large pan over high heat. Add the chicken and stir-fry until just cooked through, then remove.\", \"Add the remaining oil, fry the garlic briefly, then add the drained noodles and sauce. Toss gently for 2-3 minutes so they caramelise slightly without tearing.\", \"Push the noodles to one side, crack in the eggs and scramble them, then mix into the noodles.\", \"Add the chicken back with the Chinese broccoli and stir-fry for 1-2 minutes until the greens are tender-crisp. Serve hot.\"], \"cookingTime\": \"25 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Contains no peanuts in the recipe itself. Avoid pad thai unless made without peanuts, as it is traditionally topped with crushed peanuts. Check packaged sauces and noodles for peanut cross-contact warnings. Tofu can replace the chicken.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f603c940161a40c58cb877a55554dc7a",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-9bba67c23afe56f6a101b3212f360d7a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "86e99b5e75e35fbc2c9d555a6e01bb6ff550e86432668a4a4be3c531a7834e82",
+          "size_bytes": 4778,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ee286d4e1dd5de4d76d324008c1bb37ea91e67f448a75a118cd27638440984cd"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

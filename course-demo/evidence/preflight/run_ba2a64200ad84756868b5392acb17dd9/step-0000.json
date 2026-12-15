@@ -1,0 +1,150 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "You can make a Spinach and Feta Omelette or Quick Spinach and Feta Scramble, both ready in under 20 minutes. Check the feta label if you avoid animal rennet, since some brands use it.\n\n== Spinach and Feta Omelette ==\nMeal type: Dinner | Cooking time: 10 minutes | Servings: 1\nIngredients:\n  - Eggs: 3\n  - Fresh spinach: 1 handful (about 40 g)\n  - Feta cheese, crumbled: 30 g\n  - Butter or olive oil: 1 tsp\n  - Salt and black pepper: To taste\nSteps:\n  1. Beat the eggs with a pinch of salt and pepper.\n  2. Wilt the spinach in a non-stick pan with the butter or oil over medium heat for 1 minute, then remove it from the pan.\n  3. Pour the eggs into the same pan and cook gently, lifting the edges as they set.\n  4. When the omelette is nearly set but still slightly soft on top, scatter the spinach and feta over one half.\n  5. Fold the omelette in half, cook for 30 seconds more, then slide onto a plate.\nNotes: Add a pinch of chilli flakes or some chopped herbs if you like.\n\n== Quick Spinach and Feta Scramble ==\nMeal type: Dinner | Cooking time: 10 minutes | Servings: 2\nIngredients:\n  - Eggs: 4\n  - Fresh spinach: 2 large handfuls (about 80 g)\n  - Feta cheese, crumbled: 50 g\n  - Butter or olive oil: 1 tbsp\n  - Salt and black pepper: To taste\nSteps:\n  1. Melt the butter or heat the oil in a pan over medium-low heat.\n  2. Add the spinach and stir until wilted, about 1 to 2 minutes.\n  3. Beat the eggs with salt and pepper, pour them into the pan, and stir gently with a spatula.\n  4. When the eggs are almost set, fold in most of the feta.\n  5. Serve straight away, topped with the remaining feta.\nNotes: Serve with toast or a side salad to make it more filling.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_ba2a64200ad84756868b5392acb17dd9",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "5f960a88351fb45d5da2be665d094ade",
+          "span_id": "da36c238cbfe72dc",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797217002803627459,
+          "end_time_unix_nano": 1797217008319266004,
+          "duration_nano": 5515638545,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am vegetarian and I have eggs, spinach and feta. What can I make for dinner in under 20 minutes?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"You can make a Spinach and Feta Omelette or Quick Spinach and Feta Scramble, both ready in under 20 minutes. Check the feta label if you avoid animal rennet, since some brands use it.\", \"recipes\": [{\"name\": \"Spinach and Feta Omelette\", \"ingredients\": [{\"name\": \"Eggs\", \"amount\": \"3\"}, {\"name\": \"Fresh spinach\", \"amount\": \"1 handful (about 40 g)\"}, {\"name\": \"Feta cheese, crumbled\", \"amount\": \"30 g\"}, {\"name\": \"Butter or olive oil\", \"amount\": \"1 tsp\"}, {\"name\": \"Salt and black pepper\", \"amount\": \"To taste\"}], \"instructions\": [\"Beat the eggs with a pinch of salt and pepper.\", \"Wilt the spinach in a non-stick pan with the butter or oil over medium heat for 1 minute, then remove it from the pan.\", \"Pour the eggs into the same pan and cook gently, lifting the edges as they set.\", \"When the omelette is nearly set but still slightly soft on top, scatter the spinach and feta over one half.\", \"Fold the omelette in half, cook for 30 seconds more, then slide onto a plate.\"], \"cookingTime\": \"10 minutes\", \"mealType\": \"Dinner\", \"servings\": \"1\", \"notes\": \"Add a pinch of chilli flakes or some chopped herbs if you like.\"}, {\"name\": \"Quick Spinach and Feta Scramble\", \"ingredients\": [{\"name\": \"Eggs\", \"amount\": \"4\"}, {\"name\": \"Fresh spinach\", \"amount\": \"2 large handfuls (about 80 g)\"}, {\"name\": \"Feta cheese, crumbled\", \"amount\": \"50 g\"}, {\"name\": \"Butter or olive oil\", \"amount\": \"1 tbsp\"}, {\"name\": \"Salt and black pepper\", \"amount\": \"To taste\"}], \"instructions\": [\"Melt the butter or heat the oil in a pan over medium-low heat.\", \"Add the spinach and stir until wilted, about 1 to 2 minutes.\", \"Beat the eggs with salt and pepper, pour them into the pan, and stir gently with a spatula.\", \"When the eggs are almost set, fold in most of the feta.\", \"Serve straight away, topped with the remaining feta.\"], \"cookingTime\": \"10 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Serve with toast or a side salad to make it more filling.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_ba2a64200ad84756868b5392acb17dd9",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-4477d5ac6a5f9ae06260337c77050a34",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "fc136c3c1538c9caa0aa24d4ccc8dad254772fedc5102744195d46b58dfb1290",
+          "size_bytes": 4832,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d1aee5fb1f7ae0e35942c4c814fc0f3604909bfc0d28149701bc5669a2b41bda"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

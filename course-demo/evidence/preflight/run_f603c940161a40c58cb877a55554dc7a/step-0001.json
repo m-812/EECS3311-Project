@@ -1,0 +1,158 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Traditional satay sauce is made with peanuts, so I've made a peanut-free version using sunflower seed butter. Check that the jar is labelled peanut-free, since some brands share equipment with peanuts.\n\n== Peanut-Free Sunflower Satay Sauce ==\nMeal type: Dinner | Cooking time: 10 minutes | Servings: 2\nIngredients:\n  - Sunflower seed butter (check label is peanut-free): 3 tablespoons\n  - Coconut milk: 3/4 cup\n  - Soy sauce: 1 tablespoon\n  - Lime juice: 1 tablespoon\n  - Brown sugar: 1 tablespoon\n  - Garlic, minced: 1 clove\n  - Fresh ginger, grated: 1/2 teaspoon\n  - Red chilli flakes: 1/4 teaspoon\nSteps:\n  1. Add the garlic, ginger and chilli flakes to a small saucepan over medium-low heat and cook for 1 minute until fragrant.\n  2. Whisk in the coconut milk, sunflower seed butter, soy sauce and brown sugar.\n  3. Simmer gently for 3 to 4 minutes, stirring often, until smooth and slightly thickened.\n  4. Remove from the heat, stir in the lime juice and serve warm with the Pad See Ew.\nNotes: Thin with a splash of water if it thickens too much. Keeps in the fridge for up to 3 days.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f603c940161a40c58cb877a55554dc7a",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "e04040ae903d9b0ad55b4e35d59ec9fb",
+          "span_id": "155325479462c871",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797218595492634168,
+          "end_time_unix_nano": 1797218598919868420,
+          "duration_nano": 3427234252,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am allergic to peanuts. Suggest a quick Thai noodle dinner for two."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here's a peanut-free Thai noodle dinner for two: Pad See Ew, a soy-based stir-fry with wide rice noodles, chicken and greens. It doesn't use peanuts, but check the labels on your soy and oyster sauces for peanut cross-contact warnings, since some brands are made on shared equipment."
+                },
+                {
+                  "role": "user",
+                  "content": "Now suggest a satay sauce to go with it."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Traditional satay sauce is made with peanuts, so I've made a peanut-free version using sunflower seed butter. Check that the jar is labelled peanut-free, since some brands share equipment with peanuts.\", \"invalidProfileFields\": [], \"recipes\": [{\"name\": \"Peanut-Free Sunflower Satay Sauce\", \"ingredients\": [{\"name\": \"Sunflower seed butter (check label is peanut-free)\", \"amount\": \"3 tablespoons\"}, {\"name\": \"Coconut milk\", \"amount\": \"3/4 cup\"}, {\"name\": \"Soy sauce\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Lime juice\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Brown sugar\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Garlic, minced\", \"amount\": \"1 clove\"}, {\"name\": \"Fresh ginger, grated\", \"amount\": \"1/2 teaspoon\"}, {\"name\": \"Red chilli flakes\", \"amount\": \"1/4 teaspoon\"}], \"instructions\": [\"Add the garlic, ginger and chilli flakes to a small saucepan over medium-low heat and cook for 1 minute until fragrant.\", \"Whisk in the coconut milk, sunflower seed butter, soy sauce and brown sugar.\", \"Simmer gently for 3 to 4 minutes, stirring often, until smooth and slightly thickened.\", \"Remove from the heat, stir in the lime juice and serve warm with the Pad See Ew.\"], \"cookingTime\": \"10 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Thin with a splash of water if it thickens too much. Keeps in the fridge for up to 3 days.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f603c940161a40c58cb877a55554dc7a",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-f38d0bfaa6cbb498987060050c0a0d45",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "a64495576133a68d882059822c9805dc149a1e47e7fe8cea7637492083b168f4",
+          "size_bytes": 4522,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "0f68623d2eea0c0ea2d6785aab9c6b161e8a96b50aa4159e5df887e001346087"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

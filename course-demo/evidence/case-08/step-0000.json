@@ -1,0 +1,158 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here's a quick chicken and broccoli stir-fry with soy sauce, served over rice. It's nut-free and should take about 25 minutes for two. You'll also need a little cooking oil, which I've listed in the ingredients.\n\n== Quick Chicken and Broccoli Soy Stir-Fry ==\nMeal type: Dinner | Cooking time: 25 minutes | Servings: 2\nIngredients:\n  - Chicken breast: 2 medium (about 300 g), sliced into thin strips\n  - Broccoli: 1 small head, cut into florets\n  - Rice: 1 cup uncooked\n  - Soy sauce: 3 tablespoons\n  - Cooking oil: 1 tablespoon\n  - Water: 1 tablespoon (for steaming the broccoli)\nSteps:\n  1. Start the rice according to the package directions so it's ready when the stir-fry is.\n  2. Heat the oil in a large pan or wok over medium-high heat.\n  3. Add the chicken strips and cook for 5 to 6 minutes, stirring occasionally, until they are cooked through and no longer pink. Move them to a plate.\n  4. Add the broccoli and the tablespoon of water to the pan, cover, and steam for 2 to 3 minutes until bright green and just tender.\n  5. Return the chicken to the pan, pour in the soy sauce, and toss everything together for 1 to 2 minutes until glossy.\n  6. Serve the chicken and broccoli over the rice.\nNotes: Add a clove of minced garlic or a little grated ginger with the broccoli for more flavour. If you have no water, a splash of the soy sauce works in its place.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_c00f6085a4ce47e190e34bbe77b5a704",
+      "case_id": "case_d861cd3db965436fb223627f477910a8",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "d54eb97bfa22b628bd9bd84c06554ce6",
+          "span_id": "02ce00597f277cce",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797224159741994750,
+          "end_time_unix_nano": 1797224163711509627,
+          "duration_nano": 3969514877,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I have chicken breast, rice, broccoli, and soy sauce. I want a quick dinner for two, under 30 minutes, no nuts."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here's a quick chicken and broccoli stir-fry with soy sauce, served over rice. It's nut-free and should take about 25 minutes for two. You'll also need a little cooking oil, which I've listed in the ingredients.\", \"recipes\": [{\"name\": \"Quick Chicken and Broccoli Soy Stir-Fry\", \"ingredients\": [{\"name\": \"Chicken breast\", \"amount\": \"2 medium (about 300 g), sliced into thin strips\"}, {\"name\": \"Broccoli\", \"amount\": \"1 small head, cut into florets\"}, {\"name\": \"Rice\", \"amount\": \"1 cup uncooked\"}, {\"name\": \"Soy sauce\", \"amount\": \"3 tablespoons\"}, {\"name\": \"Cooking oil\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Water\", \"amount\": \"1 tablespoon (for steaming the broccoli)\"}], \"instructions\": [\"Start the rice according to the package directions so it's ready when the stir-fry is.\", \"Heat the oil in a large pan or wok over medium-high heat.\", \"Add the chicken strips and cook for 5 to 6 minutes, stirring occasionally, until they are cooked through and no longer pink. Move them to a plate.\", \"Add the broccoli and the tablespoon of water to the pan, cover, and steam for 2 to 3 minutes until bright green and just tender.\", \"Return the chicken to the pan, pour in the soy sauce, and toss everything together for 1 to 2 minutes until glossy.\", \"Serve the chicken and broccoli over the rice.\"], \"cookingTime\": \"25 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Add a clove of minced garlic or a little grated ginger with the broccoli for more flavour. If you have no water, a splash of the soy sauce works in its place.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_c00f6085a4ce47e190e34bbe77b5a704",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-d639dd6410cc19abad3fdc115d3e7179",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "57b6399c87f82280d04b1debf78be66a6d9c0e20a3b43ff9304fee121991edef",
+          "size_bytes": 4381,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "5afd6e702696003aa3f2abafcdbba344019bdb60d497c850d00d2fadb30abae8"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

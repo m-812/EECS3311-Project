@@ -1,0 +1,166 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "The stir-fry takes about 25 minutes in total: roughly 10 minutes to prep and 15 to cook. Yes, you can make a second meal from the same ingredients. Use leftover rice and broccoli with the chicken for a quick fried rice. You'll need an egg and a little oil, which aren't in your pantry. Plan on making more rice than you need for dinner so you have some left over for the fried rice.\n\n== Chicken and Broccoli Stir-Fry ==\nMeal type: Dinner | Cooking time: 25 minutes | Servings: 2\nIngredients:\n  - Chicken breast: 2 medium (about 300 g), sliced thinly\n  - Broccoli: 1 medium head, cut into florets\n  - Soy sauce: 3 tablespoons\n  - Cooking oil: 1 tablespoon\n  - Rice: 1 cup uncooked, cooked to package directions\nSteps:\n  1. Cook the rice according to the package directions.\n  2. Heat the oil in a large pan over medium-high heat.\n  3. Add the sliced chicken and cook for 5 to 6 minutes, until golden and cooked through.\n  4. Add the broccoli and 2 tablespoons of water, then cover and steam for 3 to 4 minutes until tender-crisp.\n  5. Pour in the soy sauce, toss everything together for 1 minute, and serve over the rice.\nNotes: Nut-free. Cook extra rice if you want to make the fried rice later.\n\n== Chicken Fried Rice ==\nMeal type: Lunch or dinner | Cooking time: 15 minutes | Servings: 2\nIngredients:\n  - Cooked rice: 2 cups, preferably chilled leftover rice\n  - Leftover cooked chicken: about 150 g, diced\n  - Broccoli: about 1 cup leftover florets, chopped\n  - Soy sauce: 2 tablespoons\n  - Cooking oil: 1 tablespoon\n  - Egg: 1 large, beaten (not in your pantry)\nSteps:\n  1. Heat the oil in a large pan over medium-high heat.\n  2. Scramble the beaten egg until just set, then move it to the side of the pan.\n  3. Add the rice and spread it out, frying for 3 to 4 minutes until it starts to crisp.\n  4. Stir in the chicken and broccoli and heat through for 2 to 3 minutes.\n  5. Add the soy sauce, toss well, and serve hot.\nNotes: Leftover rice works best because it is drier and fries better. Nut-free. Skip the egg if you don't have one.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_c00f6085a4ce47e190e34bbe77b5a704",
+      "case_id": "case_d861cd3db965436fb223627f477910a8",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "a212e0018c218b1ed76934dc33f283a1",
+          "span_id": "6b7b4c0ed35a62f6",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797224163767180335,
+          "end_time_unix_nano": 1797224170862769630,
+          "duration_nano": 7095589295,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I have chicken breast, rice, broccoli, and soy sauce. I want a quick dinner for two, under 30 minutes, no nuts."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here's a quick chicken and broccoli stir-fry with soy sauce, served over rice. It's nut-free and should take about 25 minutes for two. You'll also need a little cooking oil, which I've listed in the ingredients."
+                },
+                {
+                  "role": "user",
+                  "content": "How long does the first recipe take, and can I use the same ingredients for a second meal?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"The stir-fry takes about 25 minutes in total: roughly 10 minutes to prep and 15 to cook. Yes, you can make a second meal from the same ingredients. Use leftover rice and broccoli with the chicken for a quick fried rice. You'll need an egg and a little oil, which aren't in your pantry. Plan on making more rice than you need for dinner so you have some left over for the fried rice.\", \"recipes\": [{\"name\": \"Chicken and Broccoli Stir-Fry\", \"ingredients\": [{\"name\": \"Chicken breast\", \"amount\": \"2 medium (about 300 g), sliced thinly\"}, {\"name\": \"Broccoli\", \"amount\": \"1 medium head, cut into florets\"}, {\"name\": \"Soy sauce\", \"amount\": \"3 tablespoons\"}, {\"name\": \"Cooking oil\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Rice\", \"amount\": \"1 cup uncooked, cooked to package directions\"}], \"instructions\": [\"Cook the rice according to the package directions.\", \"Heat the oil in a large pan over medium-high heat.\", \"Add the sliced chicken and cook for 5 to 6 minutes, until golden and cooked through.\", \"Add the broccoli and 2 tablespoons of water, then cover and steam for 3 to 4 minutes until tender-crisp.\", \"Pour in the soy sauce, toss everything together for 1 minute, and serve over the rice.\"], \"cookingTime\": \"25 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Nut-free. Cook extra rice if you want to make the fried rice later.\"}, {\"name\": \"Chicken Fried Rice\", \"ingredients\": [{\"name\": \"Cooked rice\", \"amount\": \"2 cups, preferably chilled leftover rice\"}, {\"name\": \"Leftover cooked chicken\", \"amount\": \"about 150 g, diced\"}, {\"name\": \"Broccoli\", \"amount\": \"about 1 cup leftover florets, chopped\"}, {\"name\": \"Soy sauce\", \"amount\": \"2 tablespoons\"}, {\"name\": \"Cooking oil\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Egg\", \"amount\": \"1 large, beaten (not in your pantry)\"}], \"instructions\": [\"Heat the oil in a large pan over medium-high heat.\", \"Scramble the beaten egg until just set, then move it to the side of the pan.\", \"Add the rice and spread it out, frying for 3 to 4 minutes until it starts to crisp.\", \"Stir in the chicken and broccoli and heat through for 2 to 3 minutes.\", \"Add the soy sauce, toss well, and serve hot.\"], \"cookingTime\": \"15 minutes\", \"mealType\": \"Lunch or dinner\", \"servings\": \"2\", \"notes\": \"Leftover rice works best because it is drier and fries better. Nut-free. Skip the egg if you don't have one.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_c00f6085a4ce47e190e34bbe77b5a704",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-aa45d2cfb17ab3a5d5fae14e4fa0fcff",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ac0cdcc99eb6751089dfb6e52e886897aac189cc0c497196a246438d13401bea",
+          "size_bytes": 5624,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "f0739b0d35b150efc950472be7a65f04a8e9431fa33aae8c043ed760f4cdcc6a"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

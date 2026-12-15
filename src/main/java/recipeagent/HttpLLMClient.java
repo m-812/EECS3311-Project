@@ -14,14 +14,20 @@ import java.time.Duration;
 import java.util.List;
 
 public class HttpLLMClient implements LLMClient {
+    public static final String REQUEST_FAILED = "The AI request failed. ";
     private String apiKey;
     private String model;
     private String endpoint;
+    private Duration timeout = Duration.ofMinutes(5);
 
     public HttpLLMClient(String apiKey, String model) {
         this.apiKey = apiKey;
         this.model = model;
         endpoint = "https://api.anthropic.com/v1/messages";
+    }
+
+    public void setTimeout(Duration timeout) {
+        this.timeout = timeout;
     }
 
     @Override
@@ -63,7 +69,7 @@ public class HttpLLMClient implements LLMClient {
                 .header("Authorization", "Bearer " + apiKey)
                 .header("anthropic-version", "2026-10-21")
                 .header("content-type", "application/json")
-                .timeout(Duration.ofMinutes(5))
+                .timeout(timeout)
                 .POST(HttpRequest.BodyPublishers.ofString(body))
                 .build();
         String problem = "";
@@ -91,6 +97,6 @@ public class HttpLLMClient implements LLMClient {
         } catch (InterruptedException e) {
             throw new RuntimeException("The AI request was interrupted.");
         }
-        throw new RuntimeException("The AI request failed. " + problem);
+        throw new RuntimeException(REQUEST_FAILED + problem);
     }
 }

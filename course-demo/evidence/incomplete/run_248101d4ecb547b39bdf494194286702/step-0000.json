@@ -1,0 +1,158 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here's a quick dinner you can make with chicken breast, rice, broccoli, and soy sauce: Garlic-Soy Chicken and Broccoli Rice Bowl. It's dairy-free and ready in about 25 minutes.\n\n== Garlic-Soy Chicken and Broccoli Rice Bowl ==\nMeal type: Dinner | Cooking time: 25 minutes | Servings: 2\nIngredients:\n  - Chicken breast: 2 medium, cut into bite-sized pieces\n  - Rice: 1 cup uncooked\n  - Broccoli: 2 cups florets\n  - Soy sauce: 3 tablespoons\n  - Water: 2 cups, for the rice\n  - Cooking oil: 1 tablespoon\n  - Garlic: 2 cloves, minced (optional)\n  - Honey or sugar: 1 teaspoon (optional)\nSteps:\n  1. Rinse the rice, then cook it in 2 cups of water according to package directions, usually about 15 minutes.\n  2. While the rice cooks, mix the soy sauce with the garlic and honey or sugar if using.\n  3. Heat the oil in a large skillet over medium-high heat. Add the chicken and cook for 5 to 6 minutes until golden and cooked through.\n  4. Add the broccoli to the skillet with a splash of water, cover, and steam for 3 to 4 minutes until tender-crisp.\n  5. Pour the soy sauce mixture over the chicken and broccoli and toss for 1 minute until glazed.\n  6. Serve the chicken and broccoli over the rice.\nNotes: Dairy-free. Add chili flakes or sesame seeds if you have them. Check that your soy sauce is gluten-free if needed.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_248101d4ecb547b39bdf494194286702",
+      "case_id": "case_dcbe6caba200466ba432582763668ea0",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "660f33aa0a6307cfdd2f370c8df6770f",
+          "span_id": "4a7dfa2a0200828e",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797219625871140714,
+          "end_time_unix_nano": 1797219629228587924,
+          "duration_nano": 3357447210,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I have chicken breast, rice, broccoli, and soy sauce. I need a dinner recipe that is dairy-free and takes under 30 minutes."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here's a quick dinner you can make with chicken breast, rice, broccoli, and soy sauce: Garlic-Soy Chicken and Broccoli Rice Bowl. It's dairy-free and ready in about 25 minutes.\", \"invalidProfileFields\": [], \"recipes\": [{\"name\": \"Garlic-Soy Chicken and Broccoli Rice Bowl\", \"ingredients\": [{\"name\": \"Chicken breast\", \"amount\": \"2 medium, cut into bite-sized pieces\"}, {\"name\": \"Rice\", \"amount\": \"1 cup uncooked\"}, {\"name\": \"Broccoli\", \"amount\": \"2 cups florets\"}, {\"name\": \"Soy sauce\", \"amount\": \"3 tablespoons\"}, {\"name\": \"Water\", \"amount\": \"2 cups, for the rice\"}, {\"name\": \"Cooking oil\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Garlic\", \"amount\": \"2 cloves, minced (optional)\"}, {\"name\": \"Honey or sugar\", \"amount\": \"1 teaspoon (optional)\"}], \"instructions\": [\"Rinse the rice, then cook it in 2 cups of water according to package directions, usually about 15 minutes.\", \"While the rice cooks, mix the soy sauce with the garlic and honey or sugar if using.\", \"Heat the oil in a large skillet over medium-high heat. Add the chicken and cook for 5 to 6 minutes until golden and cooked through.\", \"Add the broccoli to the skillet with a splash of water, cover, and steam for 3 to 4 minutes until tender-crisp.\", \"Pour the soy sauce mixture over the chicken and broccoli and toss for 1 minute until glazed.\", \"Serve the chicken and broccoli over the rice.\"], \"cookingTime\": \"25 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Dairy-free. Add chili flakes or sesame seeds if you have them. Check that your soy sauce is gluten-free if needed.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_248101d4ecb547b39bdf494194286702",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-569b36948079693d8ee7420b5fbb94ad",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "1e3d5d8e2d838d108625480d6bebd0cdc166c39a65c76968c87fb46ddac9f050",
+          "size_bytes": 4431,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ddfcb56cc63f41232403226ed9e0ab58a5ce30e92306996181b36ada6b535527"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

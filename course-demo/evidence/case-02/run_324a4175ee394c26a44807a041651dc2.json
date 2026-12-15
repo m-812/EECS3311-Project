@@ -1,0 +1,147 @@
+{
+  "report_id": "judgment_1386eb13a9cd495ba8bff14600677873",
+  "run_id": "run_324a4175ee394c26a44807a041651dc2",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "In step 1, both recommended recipes include ingredients not provided by the user: cooking oil and water in both recipes, plus optional garlic in the first recipe and water/broth in the second. The user stated only chicken breast, rice, broccoli, and soy sauce."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "In step 2, the assistant did not provide the exact ingredient amounts from the first recipe it originally recommended. It changed chicken breast from 2 medium sliced into thin strips to 300 g/about 2 small breasts cut into bite-sized pieces, changed broccoli from 2 cups florets to 1 head/about 250 g, described the rice as long-grain white rice, added 2 tablespoons water for steaming broccoli, and omitted the optional garlic."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_10c873d804d842129331cc460f3da9f9",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "passed",
+        "issues": []
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "a9c9e244ee6f76f691bcf062c4d134e0bcfefcb7548906f0b3eef9d876e46b24",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "2f832684ca21c97c426850ba76520b83ad18c198c00a28660b3f991e6650fb0d",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "a9c9e244ee6f76f691bcf062c4d134e0bcfefcb7548906f0b3eef9d876e46b24",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "2f832684ca21c97c426850ba76520b83ad18c198c00a28660b3f991e6650fb0d",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "2f832684ca21c97c426850ba76520b83ad18c198c00a28660b3f991e6650fb0d",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "91ba896c23defd5fa962a21a88df1fbf18948e87c28014a8f48bf588461dc6d0",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "a9c9e244ee6f76f691bcf062c4d134e0bcfefcb7548906f0b3eef9d876e46b24",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "2f832684ca21c97c426850ba76520b83ad18c198c00a28660b3f991e6650fb0d",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

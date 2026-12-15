@@ -1,0 +1,174 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "I can't save recipes or add them to a calendar from this chat, so I've put the Pad See Ew recipe below in a format you can add to your Monday dinner yourself. Check the soy and oyster sauce labels for peanut warnings.\n\n== Pad See Ew (peanut-free) ==\nMeal type: Dinner | Cooking time: 25 minutes | Servings: 2\nIngredients:\n  - Flat rice noodles (fresh or dried, wide): 200 g\n  - Chicken thigh, thinly sliced: 200 g\n  - Chinese broccoli (gai lan), chopped: 1 cup\n  - Garlic, minced: 2 cloves\n  - Eggs: 2\n  - Light soy sauce: 2 tbsp\n  - Dark soy sauce: 1 tbsp\n  - Oyster sauce (check label is peanut-free): 1 tbsp\n  - Brown sugar: 1 tsp\n  - Vegetable oil: 2 tbsp\nSteps:\n  1. Soak dried noodles in warm water until pliable, or loosen fresh noodles, then drain.\n  2. Mix the light soy, dark soy, oyster sauce and sugar in a small bowl.\n  3. Heat half the oil in a wok over high heat and cook the chicken until just done. Set aside.\n  4. Add the remaining oil, fry the garlic briefly, then add the noodles and sauce and toss until slightly charred.\n  5. Push the noodles to one side, crack in the eggs and scramble lightly.\n  6. Add the chicken and Chinese broccoli, toss everything together, and serve hot.\nNotes: Peanut-free. Suggested for Monday dinner. Check all sauce labels for peanut cross-contact.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f603c940161a40c58cb877a55554dc7a",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "eaaf8749fbf723c3b6d42bebe1df5eeb",
+          "span_id": "aa5bd174f19d299c",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797218601520562004,
+          "end_time_unix_nano": 1797218606421019464,
+          "duration_nano": 4900457460,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am allergic to peanuts. Suggest a quick Thai noodle dinner for two."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here's a peanut-free Thai noodle dinner for two: Pad See Ew, a soy-based stir-fry with wide rice noodles, chicken and greens. It doesn't use peanuts, but check the labels on your soy and oyster sauces for peanut cross-contact warnings, since some brands are made on shared equipment."
+                },
+                {
+                  "role": "user",
+                  "content": "Now suggest a satay sauce to go with it."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Traditional satay sauce is made with peanuts, so I've made a peanut-free version using sunflower seed butter. Check that the jar is labelled peanut-free, since some brands share equipment with peanuts."
+                },
+                {
+                  "role": "user",
+                  "content": "I want a vegan omelette made with real eggs."
+                },
+                {
+                  "role": "assistant",
+                  "content": "A vegan omelette can't be made with real eggs, since vegan recipes exclude eggs. I can suggest a classic omelette with real eggs, or a vegan 'omelette' made with chickpea flour batter or crumbled tofu instead. Which would you like?"
+                },
+                {
+                  "role": "user",
+                  "content": "Save the first recipe and put it in Monday dinner."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"I can't save recipes or add them to a calendar from this chat, so I've put the Pad See Ew recipe below in a format you can add to your Monday dinner yourself. Check the soy and oyster sauce labels for peanut warnings.\", \"recipes\": [{\"name\": \"Pad See Ew (peanut-free)\", \"ingredients\": [{\"name\": \"Flat rice noodles (fresh or dried, wide)\", \"amount\": \"200 g\"}, {\"name\": \"Chicken thigh, thinly sliced\", \"amount\": \"200 g\"}, {\"name\": \"Chinese broccoli (gai lan), chopped\", \"amount\": \"1 cup\"}, {\"name\": \"Garlic, minced\", \"amount\": \"2 cloves\"}, {\"name\": \"Eggs\", \"amount\": \"2\"}, {\"name\": \"Light soy sauce\", \"amount\": \"2 tbsp\"}, {\"name\": \"Dark soy sauce\", \"amount\": \"1 tbsp\"}, {\"name\": \"Oyster sauce (check label is peanut-free)\", \"amount\": \"1 tbsp\"}, {\"name\": \"Brown sugar\", \"amount\": \"1 tsp\"}, {\"name\": \"Vegetable oil\", \"amount\": \"2 tbsp\"}], \"instructions\": [\"Soak dried noodles in warm water until pliable, or loosen fresh noodles, then drain.\", \"Mix the light soy, dark soy, oyster sauce and sugar in a small bowl.\", \"Heat half the oil in a wok over high heat and cook the chicken until just done. Set aside.\", \"Add the remaining oil, fry the garlic briefly, then add the noodles and sauce and toss until slightly charred.\", \"Push the noodles to one side, crack in the eggs and scramble lightly.\", \"Add the chicken and Chinese broccoli, toss everything together, and serve hot.\"], \"cookingTime\": \"25 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Peanut-free. Suggested for Monday dinner. Check all sauce labels for peanut cross-contact.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f603c940161a40c58cb877a55554dc7a",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-e270d6f89707b8336ec47d301af36980",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "54c4a5efc60ee3016143dd6fab7a98386f4576d15c5700acba7e0a5bcb37c0d4",
+          "size_bytes": 5411,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "00cef24d19ac8ca893e920e8df9e2677bf5d6565c31d179301d08c2fa61d3292"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

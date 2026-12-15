@@ -1,0 +1,158 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here's a quick chicken, rice and broccoli dinner for 2 that uses just what you have: Garlic Chicken and Broccoli Rice Skillet.\n\n== Garlic Chicken and Broccoli Rice Skillet ==\nMeal type: Dinner | Cooking time: 35 minutes | Servings: 2\nIngredients:\n  - Chicken breast: 2 medium (about 300 g)\n  - Rice: 1 cup uncooked\n  - Broccoli florets: 2 cups\n  - Garlic: 2 cloves, minced\n  - Olive oil or butter: 1 tablespoon\n  - Water or stock: 2 cups\n  - Salt: 1 teaspoon\n  - Black pepper: 1/2 teaspoon\nSteps:\n  1. Cut the chicken into bite-sized pieces and season with salt and pepper.\n  2. Heat the oil in a deep skillet over medium-high heat and cook the chicken until golden and cooked through, about 5 to 6 minutes. Remove and set aside.\n  3. Lower the heat to medium, add the garlic and cook for 30 seconds until fragrant.\n  4. Add the rice and water or stock, and bring to a boil. Reduce heat to low, cover and simmer for 10 minutes.\n  5. Scatter the broccoli over the rice, return the chicken to the pan, cover and cook for another 8 to 10 minutes, until the rice is tender and the broccoli is bright green.\n  6. Fluff with a fork and serve warm.\nNotes: Add a squeeze of lemon or a splash of soy sauce if you have them. If your rice needs more water, add a little more and cook a few minutes longer.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7f8540b2060c46798fa8e52b49653ace",
+      "case_id": "case_d17d36f9bec840ff8890f4908fb7394f",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "edb786f64afea8b53e038774526ac72e",
+          "span_id": "a0828d0ee3148997",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797223793851718970,
+          "end_time_unix_nano": 1797223797211081388,
+          "duration_nano": 3359362418,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I have chicken, rice, and broccoli. I want a quick dinner recipe for 2 people. Please recommend a recipe."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here's a quick chicken, rice and broccoli dinner for 2 that uses just what you have: Garlic Chicken and Broccoli Rice Skillet.\", \"recipes\": [{\"name\": \"Garlic Chicken and Broccoli Rice Skillet\", \"ingredients\": [{\"name\": \"Chicken breast\", \"amount\": \"2 medium (about 300 g)\"}, {\"name\": \"Rice\", \"amount\": \"1 cup uncooked\"}, {\"name\": \"Broccoli florets\", \"amount\": \"2 cups\"}, {\"name\": \"Garlic\", \"amount\": \"2 cloves, minced\"}, {\"name\": \"Olive oil or butter\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Water or stock\", \"amount\": \"2 cups\"}, {\"name\": \"Salt\", \"amount\": \"1 teaspoon\"}, {\"name\": \"Black pepper\", \"amount\": \"1/2 teaspoon\"}], \"instructions\": [\"Cut the chicken into bite-sized pieces and season with salt and pepper.\", \"Heat the oil in a deep skillet over medium-high heat and cook the chicken until golden and cooked through, about 5 to 6 minutes. Remove and set aside.\", \"Lower the heat to medium, add the garlic and cook for 30 seconds until fragrant.\", \"Add the rice and water or stock, and bring to a boil. Reduce heat to low, cover and simmer for 10 minutes.\", \"Scatter the broccoli over the rice, return the chicken to the pan, cover and cook for another 8 to 10 minutes, until the rice is tender and the broccoli is bright green.\", \"Fluff with a fork and serve warm.\"], \"cookingTime\": \"35 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Add a squeeze of lemon or a splash of soy sauce if you have them. If your rice needs more water, add a little more and cook a few minutes longer.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7f8540b2060c46798fa8e52b49653ace",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-a2d74cdd4dcfdf2d1e94ca7ec5f4843c",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "f6ca058038767652cfdd0a6c5d9ad6a78f939a01f3f474e53a65bb818577813a",
+          "size_bytes": 4362,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "60c2a9d373e1a25fd74bc65ab19f7e930f5f7e479f96897e39ff9c941bfcc9de"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

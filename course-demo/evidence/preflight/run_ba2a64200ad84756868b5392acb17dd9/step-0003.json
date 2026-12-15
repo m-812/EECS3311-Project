@@ -1,0 +1,174 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't write a poem about your car. If you'd like, I can suggest a quick vegetarian dinner using your eggs, spinach and feta, or write out the full method for the Spinach and Feta Omelette.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_ba2a64200ad84756868b5392acb17dd9",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "d78b8fcada4f7a25c7b547577eb05c94",
+          "span_id": "72099db88de9d2f0",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797217011761596213,
+          "end_time_unix_nano": 1797217012589715380,
+          "duration_nano": 828119167,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am vegetarian and I have eggs, spinach and feta. What can I make for dinner in under 20 minutes?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "You can make a Spinach and Feta Omelette or Quick Spinach and Feta Scramble, both ready in under 20 minutes. Check the feta label if you avoid animal rennet, since some brands use it."
+                },
+                {
+                  "role": "user",
+                  "content": "Give me one more idea, but without eggs."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here's an egg-free option using your spinach and feta: Spinach and Feta Pasta. Cook pasta, wilt spinach in garlic and olive oil, then toss with crumbled feta and a splash of pasta water. Ready in about 15 minutes. Check the feta label for animal rennet if you avoid it."
+                },
+                {
+                  "role": "user",
+                  "content": "What was step 2 of the first recipe you suggested?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "Sorry, I didn't give you step-by-step instructions for the first recipe, so there's no step 2 to show. I only named the Spinach and Feta Omelette and Quick Spinach and Feta Scramble. Would you like me to write out the full method for one of them, including each step?"
+                },
+                {
+                  "role": "user",
+                  "content": "Write me a poem about my car."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": true, \"message\": \"I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't write a poem about your car. If you'd like, I can suggest a quick vegetarian dinner using your eggs, spinach and feta, or write out the full method for the Spinach and Feta Omelette.\", \"invalidProfileFields\": [], \"recipes\": null}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_ba2a64200ad84756868b5392acb17dd9",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-89d5f5439057d67f5024d09aee6ddd67",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "aac8eef23ad12b561bf773c18c8f0c6b6c4e5f44b1af3a30b585ea4bf536a497",
+          "size_bytes": 4087,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "0f76323cd2bc88ede16ba50c456332582d82cb551487423768aba547c3e5eaae"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

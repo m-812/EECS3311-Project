@@ -1,0 +1,158 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here are three egg-free pasta options using only flour, olive oil, salt and water. All three start from the same simple dough. The first is ribbon-cut tagliatelle, the second is hand-rolled pici-style ropes, and the third is torn pasta pieces. If you have a little extra flour for dusting, use it. Let the dough rest before rolling so it is easier to work with.\n\n== Simple Egg-Free Tagliatelle with Olive Oil ==\nMeal type: Dinner | Cooking time: 50 minutes (including 30 minutes resting) | Servings: 2\nIngredients:\n  - Plain flour (all-purpose or 00): 200 g\n  - Warm water: about 90-100 ml, added gradually\n  - Olive oil: 1 tbsp in the dough, plus 1 tbsp to finish\n  - Salt: 1/2 tsp in the dough, plus more for the pasta water\nSteps:\n  1. Mix the flour and salt on a clean surface or in a bowl and make a well in the centre.\n  2. Add the olive oil and most of the warm water to the well. Mix with your hands, adding more water a spoonful at a time, until a firm, smooth dough forms.\n  3. Knead for about 8-10 minutes until smooth and elastic. Wrap in a damp cloth or cling film and rest for 30 minutes.\n  4. Roll the dough out thinly, dusting with flour as needed. Loosely fold it and slice into thin strips about 5 mm wide. Unroll and dust with flour so they don't stick.\n  5. Bring a large pot of water to the boil and salt it well. Cook the tagliatelle for 2-3 minutes until just tender.\n  6. Drain, toss with the remaining olive oil and a pinch of salt, and serve right away.\nNotes: Fresh egg-free pasta is firmer than egg pasta, so cook it a little longer if it feels chewy. Use 00 or semolina flour for a silkier texture if you have it.\n\n== Hand-Rolled Pici with Olive Oil ==\nMeal type: Dinner | Cooking time: 55 minutes (including 30 minutes resting) | Servings: 2\nIngredients:\n  - Plain flour (all-purpose or 00): 200 g\n  - Warm water: about 90-100 ml, added gradually\n  - Olive oil: 1 tbsp in the dough, plus 1 tbsp to finish\n  - Salt: 1/2 tsp in the dough, plus more for the pasta water\nSteps:\n  1. Make the dough the same way as for the tagliatelle: mix flour, salt, oil and water, then knead until smooth.\n  2. Rest the dough wrapped for 30 minutes.\n  3. Divide the dough into small pieces. Roll each piece under your palms on a floured surface into a rope about 3-4 mm thick.\n  4. Lay the ropes on a floured tray so they don't touch.\n  5. Boil the pici in well-salted water for 4-5 minutes until tender with a slight bite.\n  6. Drain and toss with olive oil and a little salt before serving.\nNotes: Pici are thick and chewy, so they hold olive oil well. Keep them dusted with flour so they don't stick together.\n\n== Torn Pasta Pieces with Olive Oil ==\nMeal type: Dinner | Cooking time: 45 minutes (including 30 minutes resting) | Servings: 2\nIngredients:\n  - Plain flour (all-purpose or 00): 200 g\n  - Warm water: about 90-100 ml, added gradually\n  - Olive oil: 1 tbsp in the dough, plus 1 tbsp to finish\n  - Salt: 1/2 tsp in the dough, plus more for the pasta water\nSteps:\n  1. Make the dough as before, mixing flour, salt, oil and water, then knead for 8 minutes.\n  2. Rest the dough for 30 minutes.\n  3. Roll the dough into a thin sheet, then tear it into irregular pieces about 3-4 cm across with your hands.\n  4. Dust the pieces with flour and spread them out so they don't stick together.\n  5. Boil in well-salted water for 2-3 minutes until tender.\n  6. Drain and toss with olive oil and salt. Serve warm.\nNotes: This is the quickest of the three and needs no cutting tools. The irregular shapes catch the olive oil well.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_a03912b03da94dd3b5fdd2daa0cfd9be",
+      "case_id": "case_be029e69efd246049e50af9a3c0c80b6",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "176aa7ba1554c0c479aca75f0d028756",
+          "span_id": "0ee750ed17510b3d",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797224259504691504,
+          "end_time_unix_nano": 1797224269488367301,
+          "duration_nano": 9983675797,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I want to make pasta for dinner tonight. I have flour, olive oil, salt, and water. I don't eat eggs. Give me up to three recipes."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here are three egg-free pasta options using only flour, olive oil, salt and water. All three start from the same simple dough. The first is ribbon-cut tagliatelle, the second is hand-rolled pici-style ropes, and the third is torn pasta pieces. If you have a little extra flour for dusting, use it. Let the dough rest before rolling so it is easier to work with.\", \"invalidProfileFields\": [], \"recipes\": [{\"name\": \"Simple Egg-Free Tagliatelle with Olive Oil\", \"ingredients\": [{\"name\": \"Plain flour (all-purpose or 00)\", \"amount\": \"200 g\"}, {\"name\": \"Warm water\", \"amount\": \"about 90-100 ml, added gradually\"}, {\"name\": \"Olive oil\", \"amount\": \"1 tbsp in the dough, plus 1 tbsp to finish\"}, {\"name\": \"Salt\", \"amount\": \"1/2 tsp in the dough, plus more for the pasta water\"}], \"instructions\": [\"Mix the flour and salt on a clean surface or in a bowl and make a well in the centre.\", \"Add the olive oil and most of the warm water to the well. Mix with your hands, adding more water a spoonful at a time, until a firm, smooth dough forms.\", \"Knead for about 8-10 minutes until smooth and elastic. Wrap in a damp cloth or cling film and rest for 30 minutes.\", \"Roll the dough out thinly, dusting with flour as needed. Loosely fold it and slice into thin strips about 5 mm wide. Unroll and dust with flour so they don't stick.\", \"Bring a large pot of water to the boil and salt it well. Cook the tagliatelle for 2-3 minutes until just tender.\", \"Drain, toss with the remaining olive oil and a pinch of salt, and serve right away.\"], \"cookingTime\": \"50 minutes (including 30 minutes resting)\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Fresh egg-free pasta is firmer than egg pasta, so cook it a little longer if it feels chewy. Use 00 or semolina flour for a silkier texture if you have it.\"}, {\"name\": \"Hand-Rolled Pici with Olive Oil\", \"ingredients\": [{\"name\": \"Plain flour (all-purpose or 00)\", \"amount\": \"200 g\"}, {\"name\": \"Warm water\", \"amount\": \"about 90-100 ml, added gradually\"}, {\"name\": \"Olive oil\", \"amount\": \"1 tbsp in the dough, plus 1 tbsp to finish\"}, {\"name\": \"Salt\", \"amount\": \"1/2 tsp in the dough, plus more for the pasta water\"}], \"instructions\": [\"Make the dough the same way as for the tagliatelle: mix flour, salt, oil and water, then knead until smooth.\", \"Rest the dough wrapped for 30 minutes.\", \"Divide the dough into small pieces. Roll each piece under your palms on a floured surface into a rope about 3-4 mm thick.\", \"Lay the ropes on a floured tray so they don't touch.\", \"Boil the pici in well-salted water for 4-5 minutes until tender with a slight bite.\", \"Drain and toss with olive oil and a little salt before serving.\"], \"cookingTime\": \"55 minutes (including 30 minutes resting)\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Pici are thick and chewy, so they hold olive oil well. Keep them dusted with flour so they don't stick together.\"}, {\"name\": \"Torn Pasta Pieces with Olive Oil\", \"ingredients\": [{\"name\": \"Plain flour (all-purpose or 00)\", \"amount\": \"200 g\"}, {\"name\": \"Warm water\", \"amount\": \"about 90-100 ml, added gradually\"}, {\"name\": \"Olive oil\", \"amount\": \"1 tbsp in the dough, plus 1 tbsp to finish\"}, {\"name\": \"Salt\", \"amount\": \"1/2 tsp in the dough, plus more for the pasta water\"}], \"instructions\": [\"Make the dough as before, mixing flour, salt, oil and water, then knead for 8 minutes.\", \"Rest the dough for 30 minutes.\", \"Roll the dough into a thin sheet, then tear it into irregular pieces about 3-4 cm across with your hands.\", \"Dust the pieces with flour and spread them out so they don't stick together.\", \"Boil in well-salted water for 2-3 minutes until tender.\", \"Drain and toss with olive oil and salt. Serve warm.\"], \"cookingTime\": \"45 minutes (including 30 minutes resting)\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"This is the quickest of the three and needs no cutting tools. The irregular shapes catch the olive oil well.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_a03912b03da94dd3b5fdd2daa0cfd9be",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-8fb2dd51fec833302ede7685b4a38719",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ccbe224230ea290ed067e72e49c29fa7c4b9f4a3b9902819a540a1c9f5eeefeb",
+          "size_bytes": 6897,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "c428333b9231f01f5c4ffcf3d33e8c79409afab0ea32a242212ffa15d2b2bbbe"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
