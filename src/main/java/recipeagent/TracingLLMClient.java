@@ -34,17 +34,25 @@ public class TracingLLMClient implements LLMClient {
         span.setAttribute("gen_ai.input.messages", input.toString());
         try {
             String reply = client.sendMessage(systemPrompt, messages);
-            JsonArray output = new JsonArray();
-            output.add(toJson("assistant", reply));
-            span.setAttribute("gen_ai.output.messages", output.toString());
-            span.setStatus(StatusCode.OK);
+            recordOutput(span, reply);
             return reply;
+        } catch (RefusalException e) {
+            recordOutput(span, e.getReplyText().isBlank() ? "[The model refused to answer and returned no text.]"
+                    : e.getReplyText());
+            throw e;
         } catch (RuntimeException e) {
             span.setStatus(StatusCode.ERROR);
             throw e;
         } finally {
             span.end();
         }
+    }
+
+    private void recordOutput(Span span, String reply) {
+        JsonArray output = new JsonArray();
+        output.add(toJson("assistant", reply));
+        span.setAttribute("gen_ai.output.messages", output.toString());
+        span.setStatus(StatusCode.OK);
     }
 
     private JsonObject toJson(String role, String content) {

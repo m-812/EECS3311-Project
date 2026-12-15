@@ -1,0 +1,150 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here are two vegetarian dinners you can make in under 20 minutes with eggs, spinach and feta: a Spinach and Feta Omelette and Spinach and Feta Scrambled Eggs on toast.\n\n== Spinach and Feta Omelette ==\nMeal type: Dinner | Cooking time: 10 minutes | Servings: 1\nIngredients:\n  - Eggs: 3\n  - Fresh spinach: 1 handful (about 40 g)\n  - Feta cheese, crumbled: 30 g\n  - Butter or olive oil: 1 teaspoon\n  - Salt and black pepper: To taste\nSteps:\n  1. Beat the eggs with a pinch of salt and pepper.\n  2. Wilt the spinach in a non-stick pan with the butter or oil over medium heat for about 1 minute, then remove it from the pan.\n  3. Pour the eggs into the same pan and cook gently, lifting the edges as they set.\n  4. When the omelette is nearly set but still slightly soft on top, scatter the spinach and feta over one half.\n  5. Fold the omelette over the filling, cook for another 30 seconds, then slide it onto a plate.\nNotes: Add a pinch of nutmeg to the eggs or a squeeze of lemon on top if you like.\n\n== Spinach and Feta Scrambled Eggs ==\nMeal type: Dinner | Cooking time: 12 minutes | Servings: 1 to 2\nIngredients:\n  - Eggs: 3\n  - Fresh spinach, roughly chopped: 1 large handful (about 50 g)\n  - Feta cheese, crumbled: 30 g\n  - Butter: 1 tablespoon\n  - Salt and black pepper: To taste\n  - Bread or toast: 2 slices (optional)\nSteps:\n  1. Melt the butter in a pan over medium-low heat.\n  2. Add the spinach and stir for about 1 minute until it wilts.\n  3. Beat the eggs with salt and pepper, then pour them into the pan.\n  4. Stir gently and slowly, keeping the curds soft, for 2 to 3 minutes.\n  5. Remove from the heat while the eggs still look slightly wet, then fold in most of the feta.\n  6. Serve on toast with the remaining feta on top.\nNotes: Take the pan off the heat early, since the eggs keep cooking from the residual heat.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e09d259a8fc748e7aeefc1a1c333a67d",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "111e307e9eb8ec5bcf141e840acf4038",
+          "span_id": "4cc350212c851761",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305212830950257,
+          "end_time_unix_nano": 1797305217947049842,
+          "duration_nano": 5116099585,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am vegetarian and I have eggs, spinach and feta. What can I make for dinner in under 20 minutes?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here are two vegetarian dinners you can make in under 20 minutes with eggs, spinach and feta: a Spinach and Feta Omelette and Spinach and Feta Scrambled Eggs on toast.\", \"invalidProfileFields\": [], \"recipes\": [{\"name\": \"Spinach and Feta Omelette\", \"ingredients\": [{\"name\": \"Eggs\", \"amount\": \"3\"}, {\"name\": \"Fresh spinach\", \"amount\": \"1 handful (about 40 g)\"}, {\"name\": \"Feta cheese, crumbled\", \"amount\": \"30 g\"}, {\"name\": \"Butter or olive oil\", \"amount\": \"1 teaspoon\"}, {\"name\": \"Salt and black pepper\", \"amount\": \"To taste\"}], \"instructions\": [\"Beat the eggs with a pinch of salt and pepper.\", \"Wilt the spinach in a non-stick pan with the butter or oil over medium heat for about 1 minute, then remove it from the pan.\", \"Pour the eggs into the same pan and cook gently, lifting the edges as they set.\", \"When the omelette is nearly set but still slightly soft on top, scatter the spinach and feta over one half.\", \"Fold the omelette over the filling, cook for another 30 seconds, then slide it onto a plate.\"], \"cookingTime\": \"10 minutes\", \"mealType\": \"Dinner\", \"servings\": \"1\", \"notes\": \"Add a pinch of nutmeg to the eggs or a squeeze of lemon on top if you like.\"}, {\"name\": \"Spinach and Feta Scrambled Eggs\", \"ingredients\": [{\"name\": \"Eggs\", \"amount\": \"3\"}, {\"name\": \"Fresh spinach, roughly chopped\", \"amount\": \"1 large handful (about 50 g)\"}, {\"name\": \"Feta cheese, crumbled\", \"amount\": \"30 g\"}, {\"name\": \"Butter\", \"amount\": \"1 tablespoon\"}, {\"name\": \"Salt and black pepper\", \"amount\": \"To taste\"}, {\"name\": \"Bread or toast\", \"amount\": \"2 slices (optional)\"}], \"instructions\": [\"Melt the butter in a pan over medium-low heat.\", \"Add the spinach and stir for about 1 minute until it wilts.\", \"Beat the eggs with salt and pepper, then pour them into the pan.\", \"Stir gently and slowly, keeping the curds soft, for 2 to 3 minutes.\", \"Remove from the heat while the eggs still look slightly wet, then fold in most of the feta.\", \"Serve on toast with the remaining feta on top.\"], \"cookingTime\": \"12 minutes\", \"mealType\": \"Dinner\", \"servings\": \"1 to 2\", \"notes\": \"Take the pan off the heat early, since the eggs keep cooking from the residual heat.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e09d259a8fc748e7aeefc1a1c333a67d",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-e4874a5e2789db4fa026e717f1fef1d5",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "47bef7397c0578434b70c253f82382afd4ebcb26a810fa765a70ef9800ddecaf",
+          "size_bytes": 5053,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "a8d851d410b205fac1767618c77aa73d64de9bec9ba8732dabac0e1f3f55975a"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Set Dietary restrictions to \"purple\".\n\nProfile:\n  Dietary restrictions: purple\n  Preferred foods: (not set)\n  Disliked ingredients: (not set)\n  Nutrition goals: (not set)\n  Other preferences: (not set)",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "897b463162372b0284516f9efab45df2",
+          "span_id": "77a6ff274fc1d060",
+          "parent_span_id": null,
+          "name": "execute_tool profile",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306368168699377,
+          "end_time_unix_nano": 1797306368174037168,
+          "duration_nano": 5337791,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "profile",
+            "gen_ai.tool.call.arguments": {
+              "command": "/profile Dietary restrictions: purple"
+            },
+            "gen_ai.tool.call.result": {
+              "output": "Set Dietary restrictions to \"purple\".\n\nProfile:\n  Dietary restrictions: purple\n  Preferred foods: (not set)\n  Disliked ingredients: (not set)\n  Nutrition goals: (not set)\n  Other preferences: (not set)"
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-9c5e4d3f94af02b357a60a0b4c31c609",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "36e8f50fc140e01186b6bddea8cfa4f0f8be46d9f2235a67f45a0254b72cc0aa",
+          "size_bytes": 1175,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b9ff83e39bffdbdc951f3404fb6ba84b786bf1ffc8e08793680758eec6c74e07"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

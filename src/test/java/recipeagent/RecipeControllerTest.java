@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class RecipeControllerTest {
@@ -39,8 +38,23 @@ class RecipeControllerTest {
         reply = TestData.flagged("Only cooking.");
         controller.requestRecommendations("Write a poem");
         controller.requestRecommendations("Something else");
-        assertEquals(List.of("User: Something with eggs", "AI: Try Omelette.", "User: Write a poem",
-                "AI: Only cooking.", "User: Something else"), sent);
+        assertEquals(5, sent.size());
+        assertEquals("User: Something with eggs", sent.get(0));
+        assertTrue(sent.get(1).startsWith("AI: {\"flagged\":false,\"message\":\"Try Omelette.\""));
+        assertEquals("User: Write a poem", sent.get(2));
+        assertEquals("AI: {\"flagged\":true,\"message\":\"Only cooking.\"}", sent.get(3));
+        assertEquals("User: Something else", sent.get(4));
+    }
+
+    @Test
+    void theChatShownToTheUserHasOnlyTheMessages() {
+        reply = recommendation("Omelette");
+        controller.requestRecommendations("Something with eggs");
+        List<String> shown = new ArrayList<>();
+        for (ChatMessage message : controller.getChatHistory()) {
+            shown.add(message.getAuthor() + ": " + message.getContent());
+        }
+        assertEquals(List.of("User: Something with eggs", "AI: Try Omelette."), shown);
     }
 
     @Test
@@ -66,6 +80,13 @@ class RecipeControllerTest {
         assertTrue(controller.addPersonalRecipe("Omelette: beat the eggs").isSuccess());
         assertFalse(controller.addPersonalRecipe("Omelette: beat the eggs").isSuccess());
         assertEquals(1, controller.firstPage().size());
+    }
+
+    @Test
+    void aPersonalRecipeReplyWithoutARecipeIsNotSaved() {
+        reply = TestData.reply("Added", "\"recipe\": null");
+        assertFalse(controller.addPersonalRecipe("Toast").isSuccess());
+        assertTrue(controller.firstPage().isEmpty());
     }
 
     @Test
@@ -103,7 +124,6 @@ class RecipeControllerTest {
     }
 
     @Test
-    @Disabled("Known defect D2: only the AI's message is kept in the chat history, not the recipes it gave")
     void followUpsIncludeTheRecipesAlreadyGiven() {
         reply = recommendation("Omelette");
         controller.requestRecommendations("Something with eggs");

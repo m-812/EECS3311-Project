@@ -1,0 +1,187 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Here's your Garlic Fried Rice recipe, organised into the standard format.\n\nSaved \"Garlic Fried Rice\" to your recipes. You now have 27 saved recipes.\n\n== Garlic Fried Rice ==\nMeal type: Dinner | Cooking time: 20 minutes | Servings: 2\nIngredients:\n  - cooked rice: 2 cups\n  - eggs: 2\n  - garlic: 3 cloves\n  - green onions: 2\n  - soy sauce: 2 tbsp\n  - vegetable oil: 1 tbsp\nSteps:\n  1. Heat the oil and fry the minced garlic until golden.\n  2. Push it aside, scramble the eggs, then add the rice.\n  3. Stir in the soy sauce and sliced green onions and fry for 3 more minutes.\nNotes: Day-old rice is best.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "07dc27d27feefbd3eeefd4b107d746b6",
+          "span_id": "2fda2568f3c37575",
+          "parent_span_id": null,
+          "name": "execute_tool add",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306373778760505,
+          "end_time_unix_nano": 1797306375518122548,
+          "duration_nano": 1739362043,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "add",
+            "gen_ai.tool.call.arguments": {
+              "command": "/add Garlic Fried Rice\nDinner, takes about 20 minutes, serves 2.\nIngredients: 2 cups cooked rice (day-old is best), 2 eggs, 3 cloves garlic, 2 green onions, 2 tbsp soy sauce, 1 tbsp vegetable oil.\n1. Heat the oil and fry the minced garlic until golden.\n2. Push it aside, scramble the eggs, then add the rice.\n3. Stir in the soy sauce and sliced green onions and fry for 3 more minutes."
+            },
+            "gen_ai.tool.call.result": {
+              "output": "Here's your Garlic Fried Rice recipe, organised into the standard format.\n\nSaved \"Garlic Fried Rice\" to your recipes. You now have 27 saved recipes.\n\n== Garlic Fried Rice ==\nMeal type: Dinner | Cooking time: 20 minutes | Servings: 2\nIngredients:\n  - cooked rice: 2 cups\n  - eggs: 2\n  - garlic: 3 cloves\n  - green onions: 2\n  - soy sauce: 2 tbsp\n  - vegetable oil: 1 tbsp\nSteps:\n  1. Heat the oil and fry the minced garlic until golden.\n  2. Push it aside, scramble the eggs, then add the rice.\n  3. Stir in the soy sauce and sliced green onions and fry for 3 more minutes.\nNotes: Day-old rice is best."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "07dc27d27feefbd3eeefd4b107d746b6",
+          "span_id": "4ba4e41e521d70c2",
+          "parent_span_id": "2fda2568f3c37575",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306373779250339,
+          "end_time_unix_nano": 1797306375512047006,
+          "duration_nano": 1732796667,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: the user's message is a recipe they wrote or pasted in. Organise it into the recipe format below, keeping their wording.\nDon't add ingredients or steps they didn't write, and leave a field blank when the text doesn't say.\nAdd a \"recipe\" field holding the recipe. If the text isn't a recipe, set flagged to true.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list."
+                },
+                {
+                  "role": "user",
+                  "content": "Garlic Fried Rice\nDinner, takes about 20 minutes, serves 2.\nIngredients: 2 cups cooked rice (day-old is best), 2 eggs, 3 cloves garlic, 2 green onions, 2 tbsp soy sauce, 1 tbsp vegetable oil.\n1. Heat the oil and fry the minced garlic until golden.\n2. Push it aside, scramble the eggs, then add the rice.\n3. Stir in the soy sauce and sliced green onions and fry for 3 more minutes."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"Here's your Garlic Fried Rice recipe, organised into the standard format.\", \"invalidProfileFields\": [], \"recipe\": {\"name\": \"Garlic Fried Rice\", \"ingredients\": [{\"name\": \"cooked rice\", \"amount\": \"2 cups\"}, {\"name\": \"eggs\", \"amount\": \"2\"}, {\"name\": \"garlic\", \"amount\": \"3 cloves\"}, {\"name\": \"green onions\", \"amount\": \"2\"}, {\"name\": \"soy sauce\", \"amount\": \"2 tbsp\"}, {\"name\": \"vegetable oil\", \"amount\": \"1 tbsp\"}], \"instructions\": [\"Heat the oil and fry the minced garlic until golden.\", \"Push it aside, scramble the eggs, then add the rice.\", \"Stir in the soy sauce and sliced green onions and fry for 3 more minutes.\"], \"cookingTime\": \"20 minutes\", \"mealType\": \"Dinner\", \"servings\": \"2\", \"notes\": \"Day-old rice is best.\"}}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-0b4e40d85966a55417e813cdd476235b",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "965fb9e2ea7bb6a7c7343e98391859f3881c1fb8773eb4712bb4675f7bbb6c56",
+          "size_bytes": 5416,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "3d80d7585cd063c58a3d6fc5114d59c0b42112f5ed6a911aa1ebcd9801ffb2d6"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

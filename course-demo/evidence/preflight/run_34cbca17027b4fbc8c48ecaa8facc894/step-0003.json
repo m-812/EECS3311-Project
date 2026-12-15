@@ -1,0 +1,187 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't set up dentist appointments or dry cleaning reminders. If you have a recipe you'd like organised, paste it in and I'll format it for you.\n\nNothing was saved.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "2921874c6fb9d149831acf3b286072ba",
+          "span_id": "d586e92492ddec77",
+          "parent_span_id": null,
+          "name": "execute_tool add",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306375531687214,
+          "end_time_unix_nano": 1797306376565885590,
+          "duration_nano": 1034198376,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "add",
+            "gen_ai.tool.call.arguments": {
+              "command": "/add Remember to call the dentist on Tuesday and pick up the dry cleaning."
+            },
+            "gen_ai.tool.call.result": {
+              "output": "I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't set up dentist appointments or dry cleaning reminders. If you have a recipe you'd like organised, paste it in and I'll format it for you.\n\nNothing was saved."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "2921874c6fb9d149831acf3b286072ba",
+          "span_id": "5003c739334fe96b",
+          "parent_span_id": "d586e92492ddec77",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306375531778798,
+          "end_time_unix_nano": 1797306376563906340,
+          "duration_nano": 1032127542,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: the user's message is a recipe they wrote or pasted in. Organise it into the recipe format below, keeping their wording.\nDon't add ingredients or steps they didn't write, and leave a field blank when the text doesn't say.\nAdd a \"recipe\" field holding the recipe. If the text isn't a recipe, set flagged to true.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list."
+                },
+                {
+                  "role": "user",
+                  "content": "Remember to call the dentist on Tuesday and pick up the dry cleaning."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": true, \"message\": \"I can only help with cooking, recipes, ingredients, nutrition and meal planning, so I can't set up dentist appointments or dry cleaning reminders. If you have a recipe you'd like organised, paste it in and I'll format it for you.\", \"invalidProfileFields\": [], \"recipe\": null}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-e073a12c21d3c72d5afa26acd3e4a08c",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "7c55ff4ef6db133e191fac352b65edae6cbc6011b84c81f3b2c552812c5fe4ac",
+          "size_bytes": 3890,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "3247a30eb872f0d9a9bea19b063794d74934bf83ba6cbed80afe7b5291169ee0"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

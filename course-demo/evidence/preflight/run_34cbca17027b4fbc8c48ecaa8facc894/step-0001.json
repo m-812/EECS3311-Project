@@ -1,0 +1,150 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I removed \"purple\" from your dietary restrictions because it isn't a food preference, so please add a real one if you have any. For a quick lunch, I picked Quick Tomato Garlic Spaghetti and Quick Onion Scrambled Eggs, both made from your pantry items.\n\n== Quick Tomato Garlic Spaghetti ==\nMeal type: Lunch | Cooking time: 20 minutes | Servings: 2\nIngredients:\n  - Spaghetti: 200 g\n  - Olive oil: 2 tbsp\n  - Garlic: 2 cloves, sliced\n  - Canned tomatoes: 1 can (400 g)\n  - Salt: to taste\n  - Black pepper: to taste\nSteps:\n  1. Boil a large pot of salted water and cook the spaghetti until al dente, then drain and keep a splash of the cooking water.\n  2. While the pasta cooks, heat the olive oil in a pan over medium heat and fry the sliced garlic until golden, about 1 minute.\n  3. Add the canned tomatoes, break them up with a spoon, and simmer for 8 to 10 minutes until slightly thickened.\n  4. Toss the drained spaghetti into the sauce with a little pasta water, season with salt and pepper, and serve hot.\nNotes: Add a pinch of chilli flakes for heat if you like.\n\n== Quick Onion Scrambled Eggs ==\nMeal type: Lunch | Cooking time: 10 minutes | Servings: 2\nIngredients:\n  - Eggs: 4\n  - Milk: 2 tbsp\n  - Onion: 1/2, finely diced\n  - Olive oil: 1 tbsp\n  - Salt: to taste\n  - Black pepper: to taste\nSteps:\n  1. Whisk the eggs with the milk, salt and pepper.\n  2. Heat the olive oil in a non-stick pan over medium heat and soften the diced onion for 2 to 3 minutes.\n  3. Pour in the eggs and gently stir with a spatula until just set, then serve immediately.\nNotes: Serve with toast or alongside the spaghetti for a bigger lunch.\n\nNot saved yet. To save a recipe, type /save and its number (1 = Quick Tomato Garlic Spaghetti, 2 = Quick Onion Scrambled Eggs).",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "945ca8195c7e743ebe296658b21d9e5a",
+          "span_id": "660c791b100f1d7b",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306368203367586,
+          "end_time_unix_nano": 1797306373763343463,
+          "duration_nano": 5559975877,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nThe user's preference profile. Respect it in your answer:\n- Dietary restrictions: purple\nIf any of these settings is nonsense or not a food preference, ignore it, add its exact name (the text before the colon) to invalidProfileFields, and tell the user in message that it was removed from their profile.\n\nIngredients the user has in their pantry:\n- Eggs: 6\n- Milk: 1 L\n- Rice: 1 kg\n- Onions: 3\n- Garlic: 1 head\n- Olive oil: 500 ml\n- Spaghetti: 500 g\n- Canned tomatoes: 2 cans\n\nThe user's favourite recipes. Lean towards recipes like these:\n- Spinach and Cheese Scrambled Eggs\n- Caprese Sandwich\n- Vegetable Stir-Fry"
+                },
+                {
+                  "role": "user",
+                  "content": "Suggest a quick lunch"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"I removed \\\"purple\\\" from your dietary restrictions because it isn't a food preference, so please add a real one if you have any. For a quick lunch, I picked Quick Tomato Garlic Spaghetti and Quick Onion Scrambled Eggs, both made from your pantry items.\",\"recipes\":[{\"name\":\"Quick Tomato Garlic Spaghetti\",\"ingredients\":[{\"name\":\"Spaghetti\",\"amount\":\"200 g\"},{\"name\":\"Olive oil\",\"amount\":\"2 tbsp\"},{\"name\":\"Garlic\",\"amount\":\"2 cloves, sliced\"},{\"name\":\"Canned tomatoes\",\"amount\":\"1 can (400 g)\"},{\"name\":\"Salt\",\"amount\":\"to taste\"},{\"name\":\"Black pepper\",\"amount\":\"to taste\"}],\"instructions\":[\"Boil a large pot of salted water and cook the spaghetti until al dente, then drain and keep a splash of the cooking water.\",\"While the pasta cooks, heat the olive oil in a pan over medium heat and fry the sliced garlic until golden, about 1 minute.\",\"Add the canned tomatoes, break them up with a spoon, and simmer for 8 to 10 minutes until slightly thickened.\",\"Toss the drained spaghetti into the sauce with a little pasta water, season with salt and pepper, and serve hot.\"],\"cookingTime\":\"20 minutes\",\"mealType\":\"Lunch\",\"servings\":\"2\",\"notes\":\"Add a pinch of chilli flakes for heat if you like.\"},{\"name\":\"Quick Onion Scrambled Eggs\",\"ingredients\":[{\"name\":\"Eggs\",\"amount\":\"4\"},{\"name\":\"Milk\",\"amount\":\"2 tbsp\"},{\"name\":\"Onion\",\"amount\":\"1/2, finely diced\"},{\"name\":\"Olive oil\",\"amount\":\"1 tbsp\"},{\"name\":\"Salt\",\"amount\":\"to taste\"},{\"name\":\"Black pepper\",\"amount\":\"to taste\"}],\"instructions\":[\"Whisk the eggs with the milk, salt and pepper.\",\"Heat the olive oil in a non-stick pan over medium heat and soften the diced onion for 2 to 3 minutes.\",\"Pour in the eggs and gently stir with a spatula until just set, then serve immediately.\"],\"cookingTime\":\"10 minutes\",\"mealType\":\"Lunch\",\"servings\":\"2\",\"notes\":\"Serve with toast or alongside the spaghetti for a bigger lunch.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_34cbca17027b4fbc8c48ecaa8facc894",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-03dab5a226f08045b61e947dc55232c8",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "1e0fa696e3c36d9750abd65c7821398cc92b3fcee0b035d24c35df2e7deff843",
+          "size_bytes": 5219,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "66850638d2f901e33a581a6faa985fb7c9d1df550b6f288ae015b80d52b0582f"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

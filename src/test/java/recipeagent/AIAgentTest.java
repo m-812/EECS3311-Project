@@ -37,6 +37,8 @@ class AIAgentTest {
         assertTrue(prompt.contains("- Spinach: 1 bag"));
         assertTrue(prompt.contains("- Chickpea Curry"));
         assertFalse(prompt.contains("Nutrition goals"));
+        assertTrue(prompt.indexOf("\"invalidProfileFields\": a list") < prompt.indexOf("\"flagged\": true if"));
+        assertTrue(prompt.contains("A setting is only removed if its name is in invalidProfileFields."));
     }
 
     @Test
@@ -82,6 +84,18 @@ class AIAgentTest {
         assertFalse(prompt.contains("- Rice: 2 kg"));
         agent.generateShoppingList(true);
         assertTrue(prompt.contains("- Rice: 2 kg"));
+    }
+
+    @Test
+    void aRefusalBecomesAPoliteFlaggedReply() {
+        AIAgent refusing = new AIAgent((systemPrompt, sent) -> {
+            throw new RefusalException("");
+        });
+        AIResult<List<Recipe>> recommendation = refusing.recommendRecipes("Dinner?", List.of());
+        assertTrue(recommendation.isFlagged());
+        assertEquals(AIAgent.REFUSAL_REPLY, recommendation.getMessage());
+        assertTrue(refusing.generateMealPlan("", false).isFlagged());
+        assertTrue(refusing.parsePersonalRecipe("Toast").isFlagged());
     }
 
     @Test

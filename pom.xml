@@ -39,6 +39,15 @@
 
     <build>
         <finalName>my-agent</finalName>
+        <resources>
+            <resource>
+                <directory>sample-data</directory>
+                <includes>
+                    <include>fixtures.json</include>
+                    <include>eval-pantry.json</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>

@@ -74,7 +74,8 @@ def review(name, report, case):
 - **Title:** {case['case']['title']}
 - **Inputs:** {len(case['case']['steps'])}
 - **Judge:** {report['status']}, {report['confidence']} confidence, {len(report['issues'])} issues, {len(report['evidence_gaps'])} evidence gaps
-- **Requirement tested (BR-01 to BR-06):**
+- **Commands and features used:**
+- **Requirement tested (BR-01 to BR-10):**
 - **Scenario and key inputs, in my words:**
 - **Does it fit what the agent is documented to do?**
 - **What I expected:**
@@ -115,7 +116,7 @@ def main():
             copy([file, *steps], EVIDENCE / "incomplete" / run_id)
             print(f"No report, not counted: {file.name}")
     official = {file.name.replace("-case.json", "") for file in cases}
-    for run in RUNS.iterdir():
+    for run in RUNS.iterdir() if RUNS.exists() else []:
         steps = sorted((run / "submissions").glob("step-*.json"))
         if run.name not in official and steps:
             copy(steps, EVIDENCE / "preflight" / run.name)

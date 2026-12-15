@@ -46,19 +46,19 @@ public class HttpLLMClient implements LLMClient {
         body.add("messages", turns);
 
         JsonObject response = JsonParser.parseString(sendRequest(body.toString())).getAsJsonObject();
-        String stopReason = response.get("stop_reason").getAsString();
-        if (stopReason.equals("refusal")) {
-            throw new RuntimeException("The AI declined to answer this request.");
-        }
-        if (!stopReason.equals("end_turn")) {
-            throw new RuntimeException("The AI's reply was cut off before it finished. Try a shorter request.");
-        }
         String text = "";
         for (JsonElement block : response.getAsJsonArray("content")) {
             JsonObject content = block.getAsJsonObject();
             if (content.get("type").getAsString().equals("text")) {
                 text += content.get("text").getAsString();
             }
+        }
+        String stopReason = response.get("stop_reason").getAsString();
+        if (stopReason.equals("refusal")) {
+            throw new RefusalException(text);
+        }
+        if (!stopReason.equals("end_turn")) {
+            throw new RuntimeException("The AI's reply was cut off before it finished. Try a shorter request.");
         }
         return text;
     }

@@ -1,0 +1,158 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "The stir-fry takes about 25 minutes in total: roughly 15 minutes for the rice, then about 10 minutes for the chicken, broccoli and sauce. You can cook the rice and chicken again for a second meal, but the broccoli is best eaten fresh. If you want a second meal that uses the same ingredients, a chicken fried rice would work well: fry leftover or freshly cooked rice with the chicken, broccoli and soy sauce, then add an egg if you have one.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_08c700d243274d9698bf17d336721c78",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "d8a173a087bac0e81ffc0f3df6bf6834",
+          "span_id": "e875049cd7b0c41d",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305468265470417,
+          "end_time_unix_nano": 1797305469454770376,
+          "duration_nano": 1189299959,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I have chicken breast, rice, broccoli, and soy sauce. I want a quick dinner for two, under 30 minutes, no nuts."
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"Here's a quick 25-minute chicken and broccoli stir-fry for two with rice. It's nut-free and uses your chicken, rice, broccoli and soy sauce.\",\"recipes\":[{\"name\":\"Quick Chicken and Broccoli Stir-Fry\",\"ingredients\":[{\"name\":\"Chicken breast\",\"amount\":\"2 medium (about 350 g), sliced thin\"},{\"name\":\"Broccoli\",\"amount\":\"2 cups florets\"},{\"name\":\"Rice\",\"amount\":\"1 cup uncooked\"},{\"name\":\"Soy sauce\",\"amount\":\"3 tablespoons\"},{\"name\":\"Water\",\"amount\":\"1 cup, plus 2 tablespoons\"},{\"name\":\"Cooking oil\",\"amount\":\"1 tablespoon\"},{\"name\":\"Garlic\",\"amount\":\"1 clove, minced (optional)\"}],\"instructions\":[\"Rinse the rice, then cook it with 2 cups of water in a covered pot for about 15 minutes until tender. Rest it off the heat while you cook the rest.\",\"Mix 3 tablespoons soy sauce with 2 tablespoons water in a small bowl.\",\"Heat the oil in a large pan over medium-high heat. Add the chicken slices and cook for 4 to 5 minutes until golden and cooked through.\",\"Add the broccoli and garlic to the pan with a splash of water. Cover and steam for 2 to 3 minutes until bright green and just tender.\",\"Pour the soy sauce mixture over the chicken and broccoli and toss for 1 minute until glossy.\",\"Serve over the rice.\"],\"cookingTime\":\"25 minutes\",\"mealType\":\"Dinner\",\"servings\":\"2\",\"notes\":\"Check that your soy sauce label doesn't list nuts as an ingredient or allergen warning. Add a little honey or chilli flakes if you like extra flavour.\",\"favourite\":false}]}"
+                },
+                {
+                  "role": "user",
+                  "content": "How long does the first recipe take, and can I use the same ingredients for a second meal?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"The stir-fry takes about 25 minutes in total: roughly 15 minutes for the rice, then about 10 minutes for the chicken, broccoli and sauce. You can cook the rice and chicken again for a second meal, but the broccoli is best eaten fresh. If you want a second meal that uses the same ingredients, a chicken fried rice would work well: fry leftover or freshly cooked rice with the chicken, broccoli and soy sauce, then add an egg if you have one.\",\"recipes\":null,\"invalidProfileFields\":[]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_08c700d243274d9698bf17d336721c78",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-6c9f6e8ca04c44bbc6f1005e0a246e9e",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b9e2da0777fef857038c93424ce52290e7b99c47926d096863b6fcf1f5915085",
+          "size_bytes": 4970,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "c467efb60fad62b76dbc40dce68f50f96b57d040ddbe0e4b516263b5ff5c7643"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

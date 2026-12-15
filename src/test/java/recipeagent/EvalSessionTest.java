@@ -90,12 +90,26 @@ class EvalSessionTest {
     }
 
     @Test
-    void aRefusalIsReturnedAsTheAnswer() {
+    void aRefusalIsAPoliteAnswerAndIsRecorded() {
         JsonObject reply = run((systemPrompt, messages) -> {
-            throw new RuntimeException("The AI declined to answer this request.");
+            throw new RefusalException("");
         }, request("1", "Dinner?")).get(0);
-        assertEquals("Something went wrong: The AI declined to answer this request.",
-                reply.get("output").getAsString());
+        assertEquals(AIAgent.REFUSAL_REPLY, reply.get("output").getAsString());
+        assertTrue(traces.contains("The model refused to answer and returned no text."));
+    }
+
+    @Test
+    void otherUnusableRepliesAreReportedAsSomethingWentWrong() {
+        JsonObject reply = run((systemPrompt, messages) -> "Sorry, no JSON today.", request("1", "Dinner?")).get(0);
+        assertEquals("Something went wrong: The AI's reply couldn't be read.", reply.get("output").getAsString());
+    }
+
+    @Test
+    void commandsAreRecordedAsToolCalls() {
+        List<JsonObject> replies = run((systemPrompt, messages) -> "", request("1", "/pantry"));
+        assertTrue(replies.get(0).get("output").getAsString().startsWith("Pantry:\n(empty)"));
+        assertTrue(replies.get(0).get("telemetry_export_ok").getAsBoolean());
+        assertTrue(traces.contains("execute_tool pantry") && traces.contains("gen_ai.tool.call.result"));
     }
 
     @Test

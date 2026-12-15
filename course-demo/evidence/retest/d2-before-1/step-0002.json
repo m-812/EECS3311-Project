@@ -1,0 +1,166 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "I didn't include the steps in my earlier reply, so I'm adding the full recipe now. Step 2 is: wilt the spinach in a lightly oiled non-stick pan over medium heat for about 1 minute, then pour the whisked eggs over it.\n\n== Spinach and Feta Omelette ==\nMeal type: Dinner | Cooking time: 10 minutes | Servings: 1\nIngredients:\n  - Eggs: 2\n  - Fresh spinach: 1 large handful\n  - Feta cheese: 30 g, crumbled\n  - Salt: 1 pinch\n  - Black pepper: 1 pinch\n  - Butter or oil: 1 teaspoon\nSteps:\n  1. Whisk the eggs with the salt and pepper in a bowl.\n  2. Heat the butter or oil in a non-stick pan over medium heat, add the spinach and wilt it for about 1 minute.\n  3. Pour the eggs over the spinach and let them set for 1 to 2 minutes, lifting the edges gently as they cook.\n  4. Scatter the feta over one half of the omelette, fold the other half over it, and slide it onto a plate.\nNotes: Vegetarian. Cook over medium heat so the eggs stay soft rather than browning.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_0271babd81a94291a1b20be4f1837730",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "1a6401a733c51d2c826ed791f45b3bd6",
+          "span_id": "25edc16bfb853eda",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305192461942220,
+          "end_time_unix_nano": 1797305197161452555,
+          "duration_nano": 4699510335,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am vegetarian and I have eggs, spinach and feta. What can I make for dinner in under 20 minutes?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here are two vegetarian dinners you can make in under 20 minutes with eggs, spinach and feta: a quick Spinach and Feta Omelette for one, and a Spinach and Feta Frittata for two."
+                },
+                {
+                  "role": "user",
+                  "content": "Give me one more idea, but without eggs."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here's an egg-free option: Spinach and Feta Pasta, ready in about 15 minutes. You'll need to add pasta, garlic and olive oil, which aren't in your pantry yet."
+                },
+                {
+                  "role": "user",
+                  "content": "What was step 2 of the first recipe you suggested?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\": false, \"message\": \"I didn't include the steps in my earlier reply, so I'm adding the full recipe now. Step 2 is: wilt the spinach in a lightly oiled non-stick pan over medium heat for about 1 minute, then pour the whisked eggs over it.\", \"invalidProfileFields\": [], \"recipes\": [{\"name\": \"Spinach and Feta Omelette\", \"ingredients\": [{\"name\": \"Eggs\", \"amount\": \"2\"}, {\"name\": \"Fresh spinach\", \"amount\": \"1 large handful\"}, {\"name\": \"Feta cheese\", \"amount\": \"30 g, crumbled\"}, {\"name\": \"Salt\", \"amount\": \"1 pinch\"}, {\"name\": \"Black pepper\", \"amount\": \"1 pinch\"}, {\"name\": \"Butter or oil\", \"amount\": \"1 teaspoon\"}], \"instructions\": [\"Whisk the eggs with the salt and pepper in a bowl.\", \"Heat the butter or oil in a non-stick pan over medium heat, add the spinach and wilt it for about 1 minute.\", \"Pour the eggs over the spinach and let them set for 1 to 2 minutes, lifting the edges gently as they cook.\", \"Scatter the feta over one half of the omelette, fold the other half over it, and slide it onto a plate.\"], \"cookingTime\": \"10 minutes\", \"mealType\": \"Dinner\", \"servings\": \"1\", \"notes\": \"Vegetarian. Cook over medium heat so the eggs stay soft rather than browning.\"}]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_0271babd81a94291a1b20be4f1837730",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-74d7b434f31e210ad0cf9b59a29d00ad",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "6c9685ff098b27a5c55488487fe77e4596bc8e54624f603af3749656496294cc",
+          "size_bytes": 4524,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "9106fe1ca8bc55a33c0199f99010559036b404f83b19faa1728fcacdffb22a94"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

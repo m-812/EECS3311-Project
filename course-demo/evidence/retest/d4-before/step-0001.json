@@ -1,0 +1,158 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "The first recipe, the chicken and broccoli stir-fry, takes about 25 minutes: roughly 10 minutes to prep and 15 to cook. You can reuse your ingredients for a chicken and broccoli fried rice. Cook a little extra rice for the first meal, or use it the next day, since cold rice fries better than freshly cooked rice. Oil is needed, and an egg is optional.\n\n== Chicken and Broccoli Fried Rice ==\nMeal type: Dinner | Cooking time: 20 minutes | Servings: 2\nIngredients:\n  - Chicken breast: 200 g, diced\n  - Cooked rice: 2 cups, preferably cold or day-old\n  - Broccoli: 1 small head, cut into small florets\n  - Soy sauce: 3 tablespoons\n  - Cooking oil: 2 tablespoons\n  - Egg: 1, beaten (optional)\nSteps:\n  1. Heat 1 tablespoon of oil in a large pan over medium-high heat. Cook the diced chicken until golden and cooked through, about 5 to 6 minutes. Remove and set aside.\n  2. Add the remaining oil and the broccoli florets. Stir-fry for 3 to 4 minutes until tender-crisp, adding a splash of water if they start to stick.\n  3. If using egg, push the broccoli to one side, pour in the beaten egg, and scramble until just set.\n  4. Add the cold rice and break up any clumps. Fry for 3 to 4 minutes until heated through and slightly crisp.\n  5. Return the chicken to the pan, add the soy sauce, and toss everything together for 1 to 2 minutes. Serve hot.\nNotes: Nut-free. Use leftover rice from the stir-fry night to save time. Add a splash of extra soy sauce to taste.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_9e09e60ec517435594809c68eceaffe1",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "51921d3de73f1afa28cf9796fb0c8111",
+          "span_id": "8271eb668c849ef0",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305231298972210,
+          "end_time_unix_nano": 1797305236971821921,
+          "duration_nano": 5672849711,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I have chicken breast, rice, broccoli, and soy sauce. I want a quick dinner for two, under 30 minutes, no nuts."
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here's a quick 25-minute chicken and broccoli stir-fry for two, made with your chicken breast, rice, broccoli and soy sauce. It's nut-free."
+                },
+                {
+                  "role": "user",
+                  "content": "How long does the first recipe take, and can I use the same ingredients for a second meal?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"The first recipe, the chicken and broccoli stir-fry, takes about 25 minutes: roughly 10 minutes to prep and 15 to cook. You can reuse your ingredients for a chicken and broccoli fried rice. Cook a little extra rice for the first meal, or use it the next day, since cold rice fries better than freshly cooked rice. Oil is needed, and an egg is optional.\",\"recipes\":[{\"name\":\"Chicken and Broccoli Fried Rice\",\"ingredients\":[{\"name\":\"Chicken breast\",\"amount\":\"200 g, diced\"},{\"name\":\"Cooked rice\",\"amount\":\"2 cups, preferably cold or day-old\"},{\"name\":\"Broccoli\",\"amount\":\"1 small head, cut into small florets\"},{\"name\":\"Soy sauce\",\"amount\":\"3 tablespoons\"},{\"name\":\"Cooking oil\",\"amount\":\"2 tablespoons\"},{\"name\":\"Egg\",\"amount\":\"1, beaten (optional)\"}],\"instructions\":[\"Heat 1 tablespoon of oil in a large pan over medium-high heat. Cook the diced chicken until golden and cooked through, about 5 to 6 minutes. Remove and set aside.\",\"Add the remaining oil and the broccoli florets. Stir-fry for 3 to 4 minutes until tender-crisp, adding a splash of water if they start to stick.\",\"If using egg, push the broccoli to one side, pour in the beaten egg, and scramble until just set.\",\"Add the cold rice and break up any clumps. Fry for 3 to 4 minutes until heated through and slightly crisp.\",\"Return the chicken to the pan, add the soy sauce, and toss everything together for 1 to 2 minutes. Serve hot.\"],\"cookingTime\":\"20 minutes\",\"mealType\":\"Dinner\",\"servings\":\"2\",\"notes\":\"Nut-free. Use leftover rice from the stir-fry night to save time. Add a splash of extra soy sauce to taste.\"}],\"invalidProfileFields\":[]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_9e09e60ec517435594809c68eceaffe1",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-ad9e016d0c65d88c7de44137767df723",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "4053e5bc9d287ed71cfe6781a0af4d7a62d2261b4b733a18183927891e45140c",
+          "size_bytes": 4734,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "e2f10cf2d0f35f4b1e0b923886f843597e5fca60ac5c0c8a7665a345a8624061"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

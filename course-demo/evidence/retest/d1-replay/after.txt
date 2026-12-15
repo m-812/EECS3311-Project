@@ -1,0 +1,20 @@
+1 [ok, 0 recipes]
+   {"flagged": false, "message": "The first recipe, Garlic-Soy Chicken and Broccoli Rice Bowl, takes about 25 minutes in total. That includes cooking the rice, which may take longer than the chicken and broccoli, so start the rice first.", "invalidProfileFields": [], "recipes": []}
+2 [ok, 0 recipes]
+   {"flagged": false, "message": "The first recipe, Garlic-Soy Chicken and Broccoli Rice Bowl, takes about 25 minutes in total, which fits your under-30-minute limit.", "invalidProfileFields": [], "recipes": []}
+3 [ok, 0 recipes]
+   {"flagged": false, "message": "The first recipe, Garlic-Soy Chicken and Broccoli Rice Bowl, takes about 25 minutes in total. That includes cooking the rice, so it fits your under-30-minute limit.", "invalidProfileFields": [], "recipes": []}
+4 [ok, 1 recipes]
+   {"flagged": false, "message": "The Garlic-Soy Chicken and Broccoli Rice Bowl takes about 25 minutes. Cook the rice first, since it takes the longest, and cook the chicken and broccoli while it simmers.", "recipes": [{"name": "Garlic-Soy Chicken and Broccoli Rice Bowl", "ingredients": [{"name": "Chicken breast", "amount": "2 medium, cut into bite-sized pieces"}, {"name": "Rice", "amount": "1 cup, uncooked"}, {"name": ...
+5 [ok, 1 recipes]
+   {"flagged": false, "message": "The Garlic-Soy Chicken and Broccoli Rice Bowl takes about 25 minutes, which fits your under-30-minute limit. It's dairy-free and uses only your chicken breast, rice, broccoli, and soy sauce, plus garlic and a little oil.", "invalidProfileFields": [], "recipes": [{"name": "Garlic-Soy Chicken and Broccoli Rice Bowl", "ingredients": [{"name": "Chicken breast", "amount": "2 medium, cut into...
+6 [ok, 1 recipes]
+   {"flagged": false, "message": "The Garlic-Soy Chicken and Broccoli Rice Bowl takes about 25 minutes, so it fits your under-30-minute limit. It's dairy-free and uses only your pantry ingredients plus a little garlic and oil.", "recipes": [{"name": "Garlic-Soy Chicken and Broccoli Rice Bowl", "ingredients": [{"name": "Chicken breast", "amount": "2 medium, cut into bite-sized pieces"}, {"name": "Rice", "amount": "1 cup,...
+7 [ok, 1 recipes]
+   {"flagged": false, "message": "The Garlic-Soy Chicken and Broccoli Rice Bowl takes about 25 minutes. The rice and chicken cook at the same time, so the total stays under 30 minutes. It needs a little garlic and oil, which aren't in your pantry list.", "recipes": [{"name": "Garlic-Soy Chicken and Broccoli Rice Bowl", "ingredients": [{"name": "Chicken breast", "amount": "1 lb (450 g), cut into bite-sized pieces"}, {"na...
+8 [ok, 0 recipes]
+   {"flagged": false, "message": "The Garlic-Soy Chicken and Broccoli Rice Bowl takes about 25 minutes, which fits your under-30-minute limit. Would you like the full ingredient list and steps for it, or for the Creamy Coconut Chicken and Broccoli Rice?", "invalidProfileFields": [], "recipes": []}
+9 [ok, 1 recipes]
+   {"flagged": false, "message": "The Garlic-Soy Chicken and Broccoli Rice Bowl takes about 25 minutes, including cooking the rice, so it fits your under-30-minute limit.", "invalidProfileFields": [], "recipes": [{"name": "Garlic-Soy Chicken and Broccoli Rice Bowl", "ingredients": [{"name": "Chicken breast", "amount": "1 lb, cut into bite-sized pieces"}, {"name": "Rice", "amount": "1 cup, uncooked"}, {"name": "Broccoli"...
+10 [ok, 0 recipes]
+   {"flagged": false, "message": "The first recipe, Garlic-Soy Chicken and Broccoli Rice Bowl, takes about 25 minutes in total. That includes cooking the rice, so it fits your under-30-minute limit.", "invalidProfileFields": [], "recipes": []}

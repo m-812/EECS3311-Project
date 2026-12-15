@@ -2,20 +2,22 @@ package recipeagent;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Scope;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 public class EvalSession {
     private TracingLLMClient client;
-    private RecipeController recipeController;
+    private EvalCommandRouter router;
 
     public EvalSession(LLMClient llmClient, String model) {
         client = new TracingLLMClient(llmClient, model);
-        recipeController = new RecipeController(new AIAgent(client));
+        router = new EvalCommandRouter(new AIAgent(client));
     }
 
     public void run() {
@@ -29,7 +31,7 @@ public class EvalSession {
                 response.addProperty("id", request.get("id").getAsString());
                 try (EvalTrace trace = new EvalTrace(request.getAsJsonObject("otlp"))) {
                     client.setTrace(trace);
-                    response.addProperty("output", answer(request.get("input").getAsString()));
+                    response.addProperty("output", answer(trace, request.get("input").getAsString()));
                     response.addProperty("telemetry_export_ok", trace.isDelivered());
                 }
                 out.println(response);
@@ -40,20 +42,32 @@ public class EvalSession {
         }
     }
 
-    private String answer(String input) {
-        AIResult<List<Recipe>> result = recipeController.requestRecommendations(input);
-        if (!result.isSuccess() && !result.isFlagged()) {
-            if (result.getMessage().startsWith(HttpLLMClient.REQUEST_FAILED)) {
-                throw new RuntimeException(result.getMessage());
-            }
-            return "Something went wrong: " + result.getMessage();
+    private String answer(EvalTrace trace, String input) {
+        String text = input.trim();
+        if (!text.startsWith("/")) {
+            return router.handle(input);
         }
-        String text = result.getMessage();
-        if (result.isSuccess()) {
-            for (Recipe recipe : result.getData()) {
-                text += "\n\n" + CommandLineApp.formatRecipe(recipe);
-            }
+        String command = text.split("\\s+", 2)[0].substring(1).toLowerCase();
+        Span span = trace.startSpan("execute_tool " + command);
+        span.setAttribute("gen_ai.operation.name", "execute_tool");
+        span.setAttribute("gen_ai.tool.name", command);
+        span.setAttribute("gen_ai.tool.call.arguments", toJson("command", text));
+        try (Scope scope = span.makeCurrent()) {
+            String output = router.handle(input);
+            span.setAttribute("gen_ai.tool.call.result", toJson("output", output));
+            span.setStatus(StatusCode.OK);
+            return output;
+        } catch (RuntimeException e) {
+            span.setStatus(StatusCode.ERROR);
+            throw e;
+        } finally {
+            span.end();
         }
-        return text;
+    }
+
+    private String toJson(String name, String value) {
+        JsonObject json = new JsonObject();
+        json.addProperty(name, value);
+        return json.toString();
     }
 }

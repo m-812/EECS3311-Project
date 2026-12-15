@@ -14,8 +14,6 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 
 class HttpLLMClientTest {
     private HttpServer server;
@@ -76,11 +74,20 @@ class HttpLLMClientTest {
                 sent.getAsJsonArray("messages").get(2).getAsJsonObject().get("content").getAsString());
     }
 
-    @ParameterizedTest
-    @CsvSource({"refusal, declined", "max_tokens, cut off"})
-    void refusalsAndCutOffRepliesAreReported(String reason, String expected) {
-        stopReason = reason;
-        assertTrue(assertThrows(RuntimeException.class, this::send).getMessage().contains(expected));
+    @Test
+    void aRefusalIsReportedWithItsText() {
+        stopReason = "refusal";
+        RefusalException refusal = assertThrows(RefusalException.class, this::send);
+        assertEquals("Hello cook", refusal.getReplyText());
+        assertEquals("The AI declined to answer this request.", refusal.getMessage());
+    }
+
+    @Test
+    void aCutOffReplyIsReported() {
+        stopReason = "max_tokens";
+        RuntimeException e = assertThrows(RuntimeException.class, this::send);
+        assertFalse(e instanceof RefusalException);
+        assertTrue(e.getMessage().contains("cut off"));
     }
 
     @Test

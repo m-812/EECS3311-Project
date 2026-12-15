@@ -1,0 +1,18 @@
+New prompt (invalidProfileFields first, plus "A setting is only removed if its name is in invalidProfileFields."). Same turn, replayed 10 times.
+1 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+2 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+3 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+4 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+5 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+6 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+7 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+8 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+9 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+10 invalidProfileFields=["Dietary restrictions"] | mentions removal=true
+
+New prompt with the valid setting "Dietary restrictions: vegetarian" instead of "purple", replayed 5 times.
+1 invalidProfileFields=[]
+2 invalidProfileFields=[]
+3 invalidProfileFields=[]
+4 invalidProfileFields=[]
+5 invalidProfileFields=[]

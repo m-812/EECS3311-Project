@@ -1,5 +1,7 @@
 package recipeagent;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,6 +9,7 @@ public class RecipeController {
     private RecipeManager recipeManager;
     private AIAgent aiAgent;
     private List<ChatMessage> chatHistory;
+    private List<ChatMessage> aiHistory;
     private Recipe editDraft;
     private RecipePageIterator pageIterator;
     public static final int PAGE_SIZE = 24;
@@ -15,15 +18,32 @@ public class RecipeController {
         recipeManager = RecipeManager.getInstance();
         aiAgent = agent;
         chatHistory = new ArrayList<>();
+        aiHistory = new ArrayList<>();
     }
 
     public AIResult<List<Recipe>> requestRecommendations(String request) {
-        chatHistory.add(new ChatMessage("User", request));
-        AIResult<List<Recipe>> result = aiAgent.recommendRecipes(request, chatHistory);
+        addToHistory("User", request, request);
+        AIResult<List<Recipe>> result = aiAgent.recommendRecipes(request, aiHistory);
         if (result.isSuccess() || result.isFlagged()) {
-            chatHistory.add(new ChatMessage("AI", result.getMessage()));
+            JsonObject reply = new JsonObject();
+            reply.addProperty("flagged", result.isFlagged());
+            reply.addProperty("message", result.getMessage());
+            if (result.isSuccess()) {
+                reply.add("recipes", new Gson().toJsonTree(result.getData()));
+            }
+            addToHistory("AI", result.getMessage(), reply.toString());
         }
         return result;
+    }
+
+    private void addToHistory(String author, String shown, String sentToAI) {
+        chatHistory.add(new ChatMessage(author, shown));
+        aiHistory.add(new ChatMessage(author, sentToAI));
+    }
+
+    private void clearHistory() {
+        chatHistory.clear();
+        aiHistory.clear();
     }
 
     public List<ChatMessage> getChatHistory() {
@@ -36,10 +56,14 @@ public class RecipeController {
 
     public AIResult<Recipe> addPersonalRecipe(String text) {
         AIResult<Recipe> result = aiAgent.parsePersonalRecipe(text);
-        if (result.isSuccess() && !recipeManager.saveRecipe(result.getData())) {
+        if (result.isSuccess() && (result.getData() == null || !recipeManager.saveRecipe(result.getData()))) {
             return AIResult.error("The recipe couldn't be saved because its name is blank or already taken.");
         }
         return result;
+    }
+
+    public List<Recipe> getRecipes() {
+        return recipeManager.getRecipes();
     }
 
     public List<Recipe> firstPage() {
@@ -69,15 +93,15 @@ public class RecipeController {
 
     public Recipe startEditing(String id) {
         editDraft = new Recipe(recipeManager.getRecipe(id));
-        chatHistory.clear();
+        clearHistory();
         return editDraft;
     }
 
     public AIResult<Recipe> requestModification(String request) {
-        chatHistory.add(new ChatMessage("User", request));
-        AIResult<Recipe> result = aiAgent.requestModification(editDraft, request, chatHistory);
+        addToHistory("User", request, request);
+        AIResult<Recipe> result = aiAgent.requestModification(editDraft, request, aiHistory);
         if (result.isSuccess() || result.isFlagged()) {
-            chatHistory.add(new ChatMessage("AI", result.getMessage()));
+            addToHistory("AI", result.getMessage(), result.getMessage());
         }
         if (result.isSuccess() && result.getData() != null) {
             Recipe recipe = result.getData();
@@ -96,14 +120,14 @@ public class RecipeController {
         boolean saved = recipeManager.updateRecipe(editDraft.getId(), editDraft);
         if (saved) {
             editDraft = null;
-            chatHistory.clear();
+            clearHistory();
         }
         return saved;
     }
 
     public void cancelEdit() {
         editDraft = null;
-        chatHistory.clear();
+        clearHistory();
     }
 
     public AIResult<List<Recipe>> searchRecipes(String query) {

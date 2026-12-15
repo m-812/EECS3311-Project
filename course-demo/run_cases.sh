@@ -2,7 +2,7 @@
 cd "$(dirname "$0")" || exit 1
 : "${KUMA_API_KEY:?Export KUMA_API_KEY first}"
 : "${LLM_API_KEY:?Export LLM_API_KEY first}"
-export KUMA_MAX_STEPS=3
+export KUMA_MAX_STEPS=5
 max_attempts=${1:-15}
 mkdir -p results evidence/logs
 trap 'echo "Stopped."; exit 130' INT

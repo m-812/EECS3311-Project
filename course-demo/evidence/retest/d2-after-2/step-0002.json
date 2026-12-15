@@ -1,0 +1,166 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Step 2 of the Spinach and Feta Omelette was: Heat the butter or oil in a non-stick pan over medium heat.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_68972106670b473d9be8e3b53fc55618",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "561fdfe10994f3f4f42896641575540c",
+          "span_id": "c08bd89454e011ba",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305456486694426,
+          "end_time_unix_nano": 1797305457324852718,
+          "duration_nano": 838158292,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am vegetarian and I have eggs, spinach and feta. What can I make for dinner in under 20 minutes?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"Two quick vegetarian dinners you can make in under 20 minutes with eggs, spinach and feta: a Spinach and Feta Omelette, and Feta Spinach Skillet Eggs. Both are ready in about 10 minutes. The pantry and favourites lists were empty, so I picked these from your ingredients alone.\",\"recipes\":[{\"name\":\"Spinach and Feta Omelette\",\"ingredients\":[{\"name\":\"Eggs\",\"amount\":\"3 large\"},{\"name\":\"Fresh spinach\",\"amount\":\"1 cup, roughly chopped\"},{\"name\":\"Feta cheese\",\"amount\":\"30 g, crumbled\"},{\"name\":\"Butter or olive oil\",\"amount\":\"1 tsp\"},{\"name\":\"Salt\",\"amount\":\"1 pinch\"},{\"name\":\"Black pepper\",\"amount\":\"1 pinch\"}],\"instructions\":[\"Beat the eggs with salt and pepper in a bowl.\",\"Heat the butter or oil in a non-stick pan over medium heat.\",\"Add the spinach and cook for 1 to 2 minutes until wilted, then remove it from the pan.\",\"Pour the eggs into the pan and let them set for about 1 minute, stirring the edges gently.\",\"Scatter the spinach and feta over one half of the omelette.\",\"Fold the other half over the filling and slide onto a plate.\"],\"cookingTime\":\"10 minutes\",\"mealType\":\"Dinner\",\"servings\":\"1\",\"notes\":\"Serve with toast or a simple side salad to make it more filling.\",\"favourite\":false},{\"name\":\"Feta Spinach Skillet Eggs\",\"ingredients\":[{\"name\":\"Eggs\",\"amount\":\"4 large\"},{\"name\":\"Fresh spinach\",\"amount\":\"2 cups\"},{\"name\":\"Feta cheese\",\"amount\":\"50 g, crumbled\"},{\"name\":\"Olive oil\",\"amount\":\"1 tbsp\"},{\"name\":\"Garlic\",\"amount\":\"1 clove, minced (optional)\"},{\"name\":\"Salt and black pepper\",\"amount\":\"to taste\"}],\"instructions\":[\"Heat the olive oil in an oven-safe or regular skillet over medium heat.\",\"Add the garlic if using and cook for 30 seconds until fragrant.\",\"Add the spinach and cook until wilted, about 2 minutes.\",\"Make four small wells in the spinach and crack an egg into each one.\",\"Season the eggs with salt and pepper, then cover and cook for 4 to 5 minutes until the whites are set.\",\"Sprinkle the feta over the top and serve straight from the pan.\"],\"cookingTime\":\"12 minutes\",\"mealType\":\"Dinner\",\"servings\":\"2\",\"notes\":\"Crusty bread is good for dipping into the yolks.\",\"favourite\":false}]}"
+                },
+                {
+                  "role": "user",
+                  "content": "Give me one more idea, but without eggs."
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"Here's a vegetarian dinner without eggs: Spinach and Feta Pasta. It uses the spinach and feta you have and is ready in about 15 minutes.\",\"recipes\":[{\"name\":\"Spinach and Feta Pasta\",\"ingredients\":[{\"name\":\"Pasta (penne or fusilli)\",\"amount\":\"200 g\"},{\"name\":\"Fresh spinach\",\"amount\":\"2 cups\"},{\"name\":\"Feta cheese\",\"amount\":\"60 g, crumbled\"},{\"name\":\"Garlic\",\"amount\":\"1 clove, minced\"},{\"name\":\"Olive oil\",\"amount\":\"1 tbsp\"},{\"name\":\"Salt and black pepper\",\"amount\":\"to taste\"}],\"instructions\":[\"Cook the pasta in salted boiling water until al dente, then reserve a splash of the cooking water and drain.\",\"While the pasta cooks, heat the olive oil in a large pan over medium heat.\",\"Add the garlic and cook for 30 seconds until fragrant.\",\"Add the spinach and cook until wilted, about 2 minutes.\",\"Toss the drained pasta into the pan with a splash of reserved water.\",\"Remove from the heat, stir in most of the feta, and season with salt and pepper.\",\"Serve topped with the remaining feta.\"],\"cookingTime\":\"15 minutes\",\"mealType\":\"Dinner\",\"servings\":\"2\",\"notes\":\"Add a squeeze of lemon or a pinch of chilli flakes if you like. Check that your feta is suitable for vegetarians, as some traditional cheeses use animal rennet.\",\"favourite\":false}]}"
+                },
+                {
+                  "role": "user",
+                  "content": "What was step 2 of the first recipe you suggested?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"Step 2 of the Spinach and Feta Omelette was: Heat the butter or oil in a non-stick pan over medium heat.\",\"recipes\":[],\"flagged\":false}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_68972106670b473d9be8e3b53fc55618",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-44583eb313052efd7490ba69e61995a2",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "d58f54aa8adea862884683fde2124541a78b8d7fc4e07c5040b25d3cbab1d7ce",
+          "size_bytes": 6793,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "84c5afef2da05282a735817be63d0f582eec97472fe340fd3b155ed2f436dfa1"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

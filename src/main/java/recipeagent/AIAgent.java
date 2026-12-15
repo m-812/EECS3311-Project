@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AIAgent {
+    public static final String REFUSAL_REPLY = "Sorry, I can't help with that. I can help with cooking:"
+            + " recipe ideas, ingredients and substitutions, nutrition, meal plans and shopping lists.";
     private LLMClient client;
     private ResponseParser parser;
     private RecipeManager recipeManager;
@@ -34,7 +36,7 @@ public class AIAgent {
             }
             return parser.parseRecipes(reply);
         } catch (RuntimeException e) {
-            return AIResult.error(e.getMessage());
+            return failed(e);
         }
     }
 
@@ -46,7 +48,7 @@ public class AIAgent {
             String reply = client.sendMessage(builder.getPrompt().toText(), List.of(new ChatMessage("User", text)));
             return parser.parseRecipe(reply);
         } catch (RuntimeException e) {
-            return AIResult.error(e.getMessage());
+            return failed(e);
         }
     }
 
@@ -64,7 +66,7 @@ public class AIAgent {
             }
             return parser.parseRecipe(reply);
         } catch (RuntimeException e) {
-            return AIResult.error(e.getMessage());
+            return failed(e);
         }
     }
 
@@ -88,7 +90,7 @@ public class AIAgent {
             }
             return AIResult.success(matches, ids.getMessage());
         } catch (RuntimeException e) {
-            return AIResult.error(e.getMessage());
+            return failed(e);
         }
     }
 
@@ -119,7 +121,7 @@ public class AIAgent {
             }
             return result;
         } catch (RuntimeException e) {
-            return AIResult.error(e.getMessage());
+            return failed(e);
         }
     }
 
@@ -136,7 +138,14 @@ public class AIAgent {
                     List.of(new ChatMessage("User", "Make my shopping list.")));
             return parser.parseIngredients(reply);
         } catch (RuntimeException e) {
-            return AIResult.error(e.getMessage());
+            return failed(e);
         }
+    }
+
+    private <T> AIResult<T> failed(RuntimeException e) {
+        if (e instanceof RefusalException) {
+            return AIResult.flagged(REFUSAL_REPLY);
+        }
+        return AIResult.error(e.getMessage());
     }
 }

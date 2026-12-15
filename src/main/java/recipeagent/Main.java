@@ -3,6 +3,9 @@ package recipeagent;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -18,10 +21,11 @@ public class Main {
         List<String> options = List.of(args);
         String apiKey = readApiKey();
         HttpLLMClient client = new HttpLLMClient(apiKey, MODEL);
-        if (options.contains("--fixtures")) {
+        if (options.contains("--fixtures") || options.contains("--eval-session")) {
             loadFixtures();
         }
         if (options.contains("--eval-session")) {
+            loadEvalPantry();
             client.setTimeout(Duration.ofSeconds(100));
             new EvalSession(client, MODEL).run();
             return;
@@ -65,15 +69,26 @@ public class Main {
         return "";
     }
 
-    private static void loadFixtures() {
-        try {
-            List<Recipe> recipes = new Gson().fromJson(Files.readString(Path.of("sample-data/fixtures.json")),
-                    new TypeToken<List<Recipe>>() {});
-            for (Recipe recipe : recipes) {
-                RecipeManager.getInstance().saveRecipe(recipe);
-            }
+    static void loadFixtures() {
+        List<Recipe> recipes = new Gson().fromJson(readResource("fixtures.json"), new TypeToken<List<Recipe>>() {});
+        for (Recipe recipe : recipes) {
+            RecipeManager.getInstance().saveRecipe(recipe);
+        }
+    }
+
+    static void loadEvalPantry() {
+        List<PantryItem> items = new Gson().fromJson(readResource("eval-pantry.json"),
+                new TypeToken<List<PantryItem>>() {});
+        for (PantryItem item : items) {
+            PantryManager.getInstance().addItem(item);
+        }
+    }
+
+    private static String readResource(String name) {
+        try (InputStream in = Main.class.getResourceAsStream("/" + name)) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new UncheckedIOException(e);
         }
     }
 }

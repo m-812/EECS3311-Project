@@ -305,9 +305,13 @@ public class CommandLineApp {
     }
 
     private void printWeek() {
-        List<MealSlot> slots = mealPlanController.getSlots();
+        System.out.println(formatWeek(mealPlanController.getSlots()));
+    }
+
+    static String formatWeek(List<MealSlot> slots) {
+        List<String> lines = new ArrayList<>();
         for (DayOfWeek day : DayOfWeek.values()) {
-            String line = String.format("%-10s", day.getDisplayName(TextStyle.FULL, Locale.getDefault()));
+            String line = String.format("%-10s", day.getDisplayName(TextStyle.FULL, Locale.ENGLISH));
             for (MealTime time : MealTime.values()) {
                 for (MealSlot slot : slots) {
                     if (slot.getDay() == day && slot.getMealTime() == time) {
@@ -315,18 +319,19 @@ public class CommandLineApp {
                     }
                 }
             }
-            System.out.println(line);
+            lines.add(line);
         }
+        return String.join("\n", lines);
     }
 
-    private String slotName(Recipe recipe) {
+    private static String slotName(Recipe recipe) {
         if (recipe == null) {
             return "—";
         }
         return recipe.getName() + (recipe.getId() == null ? " (new)" : "");
     }
 
-    private String mealTimeName(MealTime time) {
+    static String mealTimeName(MealTime time) {
         return time.name().charAt(0) + time.name().substring(1).toLowerCase();
     }
 

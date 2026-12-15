@@ -63,15 +63,35 @@ The CLI has the same features under numbered menus. Where you type several lines
 mvn test
 ```
 
-This runs the JUnit tests in `src/test/java/recipeagent/`. They don't need an API key or an internet connection once Maven has downloaded the dependencies. Three tests are skipped because they describe known defects. To run those too, and see them fail:
-
-```
-mvn test "-Djunit.jupiter.conditions.deactivate=org.junit.*DisabledCondition"
-```
+This runs the JUnit tests in `src/test/java/recipeagent/`. They don't need an API key or an internet connection once Maven has downloaded the dependencies.
 
 ## KUMA evaluation
 
-The evaluation runs the recipe recommendation chat in Docker, through `java -jar my-agent.jar --eval-session`. You need Docker running, an Anthropic API key and a KUMA API key. These commands are for Bash or Zsh on macOS or Linux, starting in the project folder.
+The evaluation runs the agent in Docker, through `java -jar my-agent.jar --eval-session`. You need Docker running, an Anthropic API key and a KUMA API key. These commands are for Bash or Zsh on macOS or Linux, starting in the project folder.
+
+Each evaluation session starts with the 26 recipes from [sample-data/fixtures.json](sample-data/fixtures.json) (3 of them favourites), the pantry in [sample-data/eval-pantry.json](sample-data/eval-pantry.json), an empty profile and an empty meal plan. Both files are packaged inside the JAR. Plain text goes to the recommendation chat. Commands reach the other features:
+
+| Command | What it does |
+|---|---|
+| `/help` | Lists the commands with an example each |
+| `/recipes [page]` | Lists the saved recipes, 24 per page, favourites marked ★ |
+| `/view <recipe name>` | Shows a saved recipe |
+| `/save <number>` | Saves a recipe from the latest chat suggestions |
+| `/add <recipe text>` | Reads a pasted recipe and saves it |
+| `/search <description>` | Finds matching saved recipes |
+| `/edit <recipe name>` | Opens a saved recipe for editing |
+| `/ask <change>` | Asks the AI to change the open recipe; the draft isn't saved yet |
+| `/apply` | Saves the draft |
+| `/discard` | Throws the draft away |
+| `/plan <criteria>` | Plans meals for the week and shows the 7 × 3 grid |
+| `/plan-saved <criteria>` | The same, using only saved recipes |
+| `/shopping` | Shopping list for the planned meals, leaving out pantry items |
+| `/shopping-all` | Shopping list for the planned meals, including pantry items |
+| `/pantry`, `/pantry add <name>: <quantity>`, `/pantry remove <name>` | Shows or changes the pantry |
+| `/profile`, `/profile <setting>: <value>` | Shows or changes the profile |
+| `/favourite <recipe name>` | Marks or unmarks a favourite |
+
+Recipe names match in any capitals. Each command is also recorded in the trace as a tool call.
 
 1. Build the JAR and the Docker image:
    ```bash
@@ -88,7 +108,7 @@ The evaluation runs the recipe recommendation chat in Docker, through `java -jar
    ```
 3. Run the local check (preflight). It uses your Claude key but no KUMA credits, and should end with `Preflight: execution PASS`:
    ```bash
-   export PREFLIGHT_INPUTS='["I am allergic to peanuts. Suggest a quick Thai noodle dinner for two.", "Now suggest a satay sauce to go with it."]'
+   export PREFLIGHT_INPUTS='["/search something quick with eggs", "/edit French Toast", "/ask make it dairy-free", "/apply", "/view French Toast"]'
    docker run --rm -e LLM_API_KEY -e PREFLIGHT_INPUTS \
      --mount "type=bind,source=$PWD/results,target=/results" \
      java-agent-eval:course python preflight.py
@@ -97,7 +117,7 @@ The evaluation runs the recipe recommendation chat in Docker, through `java -jar
    ```bash
    printf 'KUMA API key: '; IFS= read -rs KUMA_API_KEY; echo
    export KUMA_API_KEY
-   export KUMA_MAX_STEPS=3
+   export KUMA_MAX_STEPS=5
    docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e KUMA_MAX_STEPS \
      --mount "type=bind,source=$PWD/results,target=/results" \
      java-agent-eval:course

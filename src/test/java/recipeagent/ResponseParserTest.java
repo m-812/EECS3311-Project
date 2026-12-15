@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.DayOfWeek;
 import java.util.List;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -79,16 +78,45 @@ class ResponseParserTest {
     }
 
     @Test
-    @Disabled("Known defect D1: a missing recipe list is passed on as null and crashes the CLI, GUI and evaluation")
     void aMissingRecipeListIsTreatedAsEmpty() {
         assertEquals(List.of(), parser.parseRecipes(TestData.reply("Tell me more?", "\"recipes\": null")).getData());
     }
 
     @Test
-    @Disabled("Known defect D1: missing ingredients and steps are passed on as null and crash the recipe display")
     void aRecipeWithMissingPartsCanStillBeShown() {
         Recipe recipe = parser.parseRecipes(
                 TestData.reply("Here", "\"recipes\": [{\"name\": \"Toast\"}]")).getData().get(0);
         assertTrue(assertDoesNotThrow(() -> CommandLineApp.formatRecipe(recipe)).contains("Toast"));
+    }
+
+    @Test
+    void nullListsInEveryKindOfReplyBecomeEmpty() {
+        assertEquals(List.of(), parser.parseIds(TestData.reply("None", "\"ids\": null")).getData());
+        assertEquals(List.of(), parser.parseIngredients(TestData.reply("None", "\"ingredients\": null")).getData());
+        assertEquals(List.of(), parser.parseMealPlan(TestData.reply("None", "\"slots\": null"), List.of()).getData());
+        Recipe recipe = parser.parseRecipe(TestData.reply("Here", "\"recipe\": {\"name\": \"Toast\","
+                + " \"ingredients\": null, \"instructions\": null}")).getData();
+        assertEquals(List.of(), recipe.getIngredients());
+        assertEquals(List.of(), recipe.getInstructions());
+        assertEquals("", recipe.getNotes());
+    }
+
+    @Test
+    void missingListsAndMessagesAreTreatedAsEmpty() {
+        String reply = "{\"flagged\": false}";
+        assertEquals(List.of(), parser.parseRecipes(reply).getData());
+        assertEquals(List.of(), parser.parseIds(reply).getData());
+        assertEquals(List.of(), parser.parseIngredients(reply).getData());
+        assertEquals(List.of(), parser.parseMealPlan(reply, List.of()).getData());
+        assertNull(parser.parseRecipe(reply).getData());
+        assertEquals("", parser.parseRecipes(reply).getMessage());
+    }
+
+    @Test
+    void aNewMealPlanRecipeWithMissingPartsIsKept() {
+        String slots = "\"slots\": [{\"day\": \"MONDAY\", \"mealTime\": \"LUNCH\", \"recipe\": {\"name\": \"Soup\"}}]";
+        Recipe soup = parser.parseMealPlan(TestData.reply("Done", slots), List.of()).getData().get(0).getRecipe();
+        assertEquals("Soup", soup.getName());
+        assertEquals(List.of(), soup.getIngredients());
     }
 }

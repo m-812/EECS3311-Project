@@ -1,0 +1,10 @@
+[
+  {"name": "Eggs", "quantity": "6"},
+  {"name": "Milk", "quantity": "1 L"},
+  {"name": "Rice", "quantity": "1 kg"},
+  {"name": "Onions", "quantity": "3"},
+  {"name": "Garlic", "quantity": "1 head"},
+  {"name": "Olive oil", "quantity": "500 ml"},
+  {"name": "Spaghetti", "quantity": "500 g"},
+  {"name": "Canned tomatoes", "quantity": "2 cans"}
+]

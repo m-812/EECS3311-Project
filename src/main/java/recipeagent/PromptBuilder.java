@@ -7,10 +7,10 @@ import java.util.Map;
 public abstract class PromptBuilder {
     protected static final String BASE_RULES = """
             You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.
-            Reply with one JSON object and nothing else, with no markdown code fences. Always include these fields:
+            Reply with one JSON object and nothing else, with no markdown code fences. Always include these fields, in this order:
+            "invalidProfileFields": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.
             "flagged": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.
             "message": a short reply to show the user. If flagged is true, explain why the request can't be handled.
-            "invalidProfileFields": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.
             The task below adds one more field. If flagged is true, set that field to null.""";
 
     protected static final String RECIPE_FORMAT = """
@@ -42,7 +42,7 @@ public abstract class PromptBuilder {
             prompt.addSection("The user's preference profile. Respect it in your answer:" + settings
                     + "\nIf any of these settings is nonsense or not a food preference, ignore it, add its exact name"
                     + " (the text before the colon) to invalidProfileFields, and tell the user in message that it was"
-                    + " removed from their profile.");
+                    + " removed from their profile. A setting is only removed if its name is in invalidProfileFields.");
         }
     }
 

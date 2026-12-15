@@ -1,0 +1,158 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Here's an egg-free option: Garlic Spinach and Feta Pasta, ready in about 15 minutes. You'll need pasta and garlic, which aren't in your pantry list, so add them to your shopping list.\n\n== Garlic Spinach and Feta Pasta ==\nMeal type: Dinner | Cooking time: 15 minutes | Servings: 2\nIngredients:\n  - Pasta (any short shape): 200 g\n  - Fresh spinach: 2 large handfuls\n  - Feta cheese, crumbled: 100 g\n  - Garlic, minced: 2 cloves\n  - Olive oil: 2 tbsp\n  - Lemon juice: 1 tbsp\n  - Salt and black pepper: To taste\nSteps:\n  1. Cook the pasta in salted boiling water until al dente. Reserve about 100 ml of the cooking water, then drain.\n  2. While the pasta cooks, heat the olive oil in a large pan over medium heat and fry the garlic for about 1 minute until fragrant.\n  3. Add the spinach and stir until it just wilts, about 2 minutes.\n  4. Add the drained pasta, half the feta, the lemon juice and a splash of the reserved water. Toss to combine.\n  5. Season with salt and pepper, then serve topped with the remaining feta.\nNotes: Add a pinch of chilli flakes for heat, or stir in a spoonful of cream cheese for a creamier sauce.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e09d259a8fc748e7aeefc1a1c333a67d",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "dc0ecde46fcf39aaf1c5d151a08040b3",
+          "span_id": "b1a8fdaa1b0a4568",
+          "parent_span_id": null,
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305217993866593,
+          "end_time_unix_nano": 1797305221874866595,
+          "duration_nano": 3881000002,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the AI agent in a recipe and meal planning app. You only help with cooking, recipes, ingredients, nutrition and meal planning.\nReply with one JSON object and nothing else, with no markdown code fences. Always include these fields:\n\"flagged\": true if the user's request is nonsensical or not about cooking, recipes or meal planning, otherwise false.\n\"message\": a short reply to show the user. If flagged is true, explain why the request can't be handled.\n\"invalidProfileFields\": a list of profile setting names, explained in the profile section. Use [] if there is no profile section.\nThe task below adds one more field. If flagged is true, set that field to null.\n\nTask: recommend recipes that fit what the user asks for in this conversation. Use their profile, pantry and favourites below when they are given.\nAdd a \"recipes\" field with a list of 1 to 3 recipes. In message, name the recipes you picked.\nIf you need more details or nothing fits, return an empty list and ask a question or suggest alternatives in message.\nWrite every recipe as a JSON object in this format:\n{\"name\": \"Recipe name\", \"ingredients\": [{\"name\": \"Ingredient name\", \"amount\": \"How much\"}], \"instructions\": [\"First step\", \"Second step\"], \"cookingTime\": \"30 minutes\", \"mealType\": \"Dinner\", \"servings\": \"4\", \"notes\": \"Any extra notes\"}\nUse \"\" for any text you don't know and [] for an empty list.\n\nIngredients the user has in their pantry:\n\nThe user's favourite recipes. Lean towards recipes like these:"
+                },
+                {
+                  "role": "user",
+                  "content": "I am vegetarian and I have eggs, spinach and feta. What can I make for dinner in under 20 minutes?"
+                },
+                {
+                  "role": "assistant",
+                  "content": "Here are two vegetarian dinners you can make in under 20 minutes with eggs, spinach and feta: a Spinach and Feta Omelette and Spinach and Feta Scrambled Eggs on toast."
+                },
+                {
+                  "role": "user",
+                  "content": "Give me one more idea, but without eggs."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"flagged\":false,\"message\":\"Here's an egg-free option: Garlic Spinach and Feta Pasta, ready in about 15 minutes. You'll need pasta and garlic, which aren't in your pantry list, so add them to your shopping list.\",\"recipes\":[{\"name\":\"Garlic Spinach and Feta Pasta\",\"ingredients\":[{\"name\":\"Pasta (any short shape)\",\"amount\":\"200 g\"},{\"name\":\"Fresh spinach\",\"amount\":\"2 large handfuls\"},{\"name\":\"Feta cheese, crumbled\",\"amount\":\"100 g\"},{\"name\":\"Garlic, minced\",\"amount\":\"2 cloves\"},{\"name\":\"Olive oil\",\"amount\":\"2 tbsp\"},{\"name\":\"Lemon juice\",\"amount\":\"1 tbsp\"},{\"name\":\"Salt and black pepper\",\"amount\":\"To taste\"}],\"instructions\":[\"Cook the pasta in salted boiling water until al dente. Reserve about 100 ml of the cooking water, then drain.\",\"While the pasta cooks, heat the olive oil in a large pan over medium heat and fry the garlic for about 1 minute until fragrant.\",\"Add the spinach and stir until it just wilts, about 2 minutes.\",\"Add the drained pasta, half the feta, the lemon juice and a splash of the reserved water. Toss to combine.\",\"Season with salt and pepper, then serve topped with the remaining feta.\"],\"cookingTime\":\"15 minutes\",\"mealType\":\"Dinner\",\"servings\":\"2\",\"notes\":\"Add a pinch of chilli flakes for heat, or stir in a spoonful of cream cheese for a creamier sauce.\"}],\"invalidProfileFields\":[]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "recipeagent",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e09d259a8fc748e7aeefc1a1c333a67d",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-ad781a6ab626c543a0ef7ba807fc18d7",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "e078a09c932dd988e87076f13b87862a193fe3b625b3f948810d3f9f2cdbf2cb",
+          "size_bytes": 4390,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "dbe57b99cddef46bfc0ada852bd1f925070a429484c1d2d2ba899d4f490885a7"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}
